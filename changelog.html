@@ -1,0 +1,1611 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>ChangeLog - Haskell.nix</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b82e4bac.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-dd1d8f38.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Haskell.nix</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <p>This file contains a summary of changes to Haskell.nix and <code>nix-tools</code>
+that will impact users.</p>
+<h2 id="december-15-2026"><a class="header" href="#december-15-2026">December 15, 2026</a></h2>
+<ul>
+<li>GHC 9.14 cross compilers (every target, was armv7a Android only) and
+<code>ghc914-sh</code>: when the external interpreter dies during a Template
+Haskell splice, the build now fails at once with the real error
+instead of hanging at the next splice (GHC #28243).</li>
+</ul>
+<h2 id="december-14-2026"><a class="header" href="#december-14-2026">December 14, 2026</a></h2>
+<p>These four changes make evaluating a project much cheaper without
+changing what it builds.  For cardano-node’s hydra jobs, for example,
+evaluation allocates 13.4 GB instead of 23.6 GB and needs 3.1 GB of
+memory instead of 10.7 GB.  The derivations should be the same as
+before, so updating a project to them should not rebuild anything (other
+entries may).</p>
+<p>A project needs no changes unless it reads the module system’s
+<code>options</code> for packages (see the third and fourth items).  Some modules
+make packages slow to evaluate again (see the fourth item): a
+per-package rule written that way loses most of the saving.  To check
+an update, compare the drvPaths of the project’s jobs before and after
+it.  If they differ, also evaluate with <code>rawPlanPackages = false</code>; if that
+gives the old drvPaths, please report it with the module that makes the
+difference.</p>
+<ul>
+<li>
+<p><code>shellFor</code> no longer evaluates the project again for each call.  It
+was <code>(appendModule { shell = args; }).shell</code>; now it merges <code>args</code>
+into the project’s <code>shell</code> option.  The shells are the same as
+before, including the cross shells of <code>crossPlatforms</code> (which get the
+arguments too) and the project’s overlays (<code>extend</code>,
+<code>appendOverlays</code>), which are applied to <code>shell</code> as before.  A project
+that makes several shells with <code>shellFor</code> no longer pays for a
+package set for each.</p>
+</li>
+<li>
+<p>Shells with <code>withHoogle</code> and no <code>tools.hoogle</code> now share one hoogle
+per compiler (<code>haskell-nix.shellHoogle</code> and <code>shellHoogle'</code>).  Before,
+each shell evaluated hoogle’s project of its own.</p>
+</li>
+<li>
+<p>The options of <code>modules/component-options.nix</code> and
+<code>modules/package-options.nix</code> (<code>ghcOptions</code>, <code>doHaddock</code>,
+<code>configureFlags</code> and the rest of those that a package or component
+inherits from the level above) are now declared only for the package
+set, not again for every package and component.  Setting them on a
+package or component, and reading them from <code>config</code>, works as
+before.  Misspelt options give the same errors as before.  Evaluating
+a package set takes about a third less time and memory.</p>
+<p><code>options.packages.&lt;name&gt;.&lt;option&gt;</code> and
+<code>options.packages.&lt;name&gt;.components.&lt;...&gt;.&lt;option&gt;</code> no longer exist
+for these options.  Code that reads their <code>definitions</code>, <code>isDefined</code>
+or <code>highestPrio</code> there needs to look at the values instead.
+Declaring one of these options again for a package (in a per-package
+rule, for example) used to be an error (“already declared”).  It is
+now allowed, but it makes a separate option that does not inherit the
+value of the level above.</p>
+</li>
+<li>
+<p>The packages of a cabal project (<code>cabalProject</code>, <code>cabalProject'</code>,
+and flakes and <code>hix</code> made from them) are now made straight from its
+plan.  The definitions the project has for <code>packages.&lt;name&gt;</code> (by
+package name or by unit id) are merged into them option by option.
+Stack projects are evaluated as before.</p>
+<p>The package configs are the same as before.  Function modules
+(<code>packages.foo = { config, ... }: { ... }</code>) are called with the
+package’s config, as the module system would call them, and <code>mkIf</code>,
+<code>mkMerge</code> and priorities work as before.  A package is still
+evaluated as a submodule (as slowly as before) when one of its
+modules needs the module system:</p>
+<ul>
+<li>a module that declares options, or sets <code>_module</code>,
+<code>freeformType</code> or <code>disabledModules</code>;</li>
+<li>a function module that asks for <code>options</code> (or <code>extendModules</code>,
+<code>moduleType</code>, <code>_prefix</code> or <code>_class</code>);</li>
+<li>a function module for a component
+(<code>packages.foo.components.library = { config, ... }: ...</code>);</li>
+<li>a definition of <code>allComponent</code> or <code>_module</code>;</li>
+<li>a definition of an option that does not exist, so that the
+error is the module system’s.</li>
+</ul>
+<p>Per-package rules still work, and they are subject to the same
+conditions.  These are modules that declare
+<code>options.packages = lib.genAttrs config.package-keys (_: lib.mkOption { type = lib.types.submodule rule; })</code>, as cardano-node
+does to add <code>-Werror</code> to its local packages.  A rule is called for
+every package, so if it needs the module system (for example if
+<code>rule</code> declares options, or asks for <code>options</code>), every package is a
+submodule again and most of this change’s saving is lost.
+Something like <code>{ config, lib, ... }: lib.mkIf config.package.isLocal { ... }</code> keeps it.</p>
+<p><code>options.packages.&lt;key&gt;</code> no longer has sub-options.  The
+<code>install-plan</code> modules define <code>plan-planned</code> and
+<code>plan-configure-args</code> rather than <code>packages</code>.  Setting
+<code>rawPlanPackages = false</code> in a project module evaluates every package
+as a submodule, as before this change; use it to rule this change
+out when debugging.</p>
+</li>
+</ul>
+<h2 id="december-12-2026"><a class="header" href="#december-12-2026">December 12, 2026</a></h2>
+<ul>
+<li>GHC 9.8 to 9.14 and <code>ghc914-sh</code>, every platform: libraries are passed
+to the linker in a deterministic order, so linked outputs are
+reproducible across machines (GHC #26838, backported).  This was
+already done for Android with 9.14.</li>
+<li><code>ghc914-sh</code>: the runtime linker handles x86_64 Darwin thread-local
+variables (TLV relocations) in loaded objects.</li>
+</ul>
+<h2 id="december-11-2026"><a class="header" href="#december-11-2026">December 11, 2026</a></h2>
+<ul>
+<li>
+<p>aarch64-darwin with GHC 9.10 and later: the rts is built without the
+large address space again, as it was up to 9.8 and is for <code>ghc914-sh</code>
+(<code>disableLargeAddressSpace</code> defaults to true there, for iOS apps).
+Since 9.10 the setting had not reached the rts, so programs reserved
+1 TiB of address space at start-up.  To keep the large address space,
+use the compiler’s <code>.override { disableLargeAddressSpace = false; }</code>.</p>
+</li>
+<li>
+<p>Android targets are reported to Cabal as Android again with GHC 9.10
+and later (hadrian and <code>ghc914-sh</code>), as they were up to 9.8:
+<code>os(android)</code> and, on armv7a, <code>arch(arm)</code> are now true and <code>os(linux)</code>
+is false.  The compilers had been reporting <code>armv7-unknown-linux</code> /
+<code>aarch64-unknown-linux</code>.  An Android project whose dependencies
+have been taking their <code>os(linux)</code> branches will now take their
+Android ones, which may change what they build.</p>
+</li>
+<li>
+<p>armv7a-android with GHC 9.12.3 and later: module initializers run
+again.  Foreign exports are registered and cost-centre, IPE and HPC
+data are set up.</p>
+</li>
+<li>
+<p>armv7a-android with GHC 9.14: bytestring’s UTF-8 validation no longer
+crashes (SIGBUS) on unaligned input.</p>
+</li>
+<li>
+<p>Android with GHC 9.10 and later: <code>disableLargeAddressSpace</code> (and so
+<code>.smallAddressSpace</code>) takes effect again on 64-bit targets.</p>
+</li>
+<li>
+<p>Android with GHC 9.14: libraries are passed to the linker in a
+deterministic order, so builds are reproducible across machines.</p>
+</li>
+</ul>
+<h2 id="december-10-2026"><a class="header" href="#december-10-2026">December 10, 2026</a></h2>
+<ul>
+<li>Ready-made CI shells (“devx”): a GHC (its <code>.small</code> variant), cabal,
+the common C libraries and optionally HLS and hlint, the IOG
+libraries, or a static (musl) or JavaScript toolchain.  Hydra builds
+them and they are published to <code>ghcr.io/ican-group/devx</code> for each
+master commit; the <code>ican-group/haskell.nix/.github/actions/devx</code>
+action installs one in a GitHub Actions job (<code>shell: devx {0}</code>).
+They are also flake outputs
+(<code>nix develop .#devx.x86_64-linux.shells.ghc912-iog</code>).  See
+<a href="https://ican-group.github.io/haskell.nix/reference/devx.html">devx shells</a>.</li>
+<li>devx shells for aarch64-linux (GitHub’s <code>ubuntu-24.04-arm</code> runners):
+native <code>ghc914</code> and <code>ghc914-sh</code> shells for now.  Hydra builds them
+(<code>hydraJobs.aarch64-linux.devx</code>) although CI does not otherwise cover
+aarch64-linux.</li>
+<li>The flake’s <code>devShells</code> are now those of the compilers CI tests
+(<code>ghc967</code>, <code>ghc984</code>, <code>ghc9103</code>, <code>ghc9124</code>, <code>ghc9142</code>, <code>ghc9142llvm</code>,
+<code>ghc914-sh</code>), all with the default compiler’s cabal-install.  Every
+<code>nix develop</code> of the flake used to fail evaluating the shells of
+older GHCs.</li>
+</ul>
+<h2 id="december-7-2026"><a class="header" href="#december-7-2026">December 7, 2026</a></h2>
+<ul>
+<li>Hadrian-built GHCs (9.4 and later) now put their profiling libraries
+in a separate <code>prof</code> output, and their <code>out</code> output no longer refers
+to <code>prof</code> or <code>doc</code>.  <code>haskell-nix.compiler.&lt;ghc&gt;</code> is still the whole
+GHC: a small derivation that merges <code>out</code> and <code>prof</code> with symlinks
+(docs in <code>doc</code>), with the same closure as before.  <code>.small</code> is now
+that build’s <code>out</code> (1.2 GiB instead of 3.2 GiB for ghc9142 on
+x86_64-linux), so it no longer needs a second GHC build, and it keeps
+the profiled RTS ways in its <code>settings</code> (<code>-prof</code> fails for want of
+the libraries).  The JavaScript and WebAssembly GHCs, which have no
+profiling libraries, are not split.  <code>splitOutputs = false</code> restores
+the old single build.  Every hadrian GHC is rebuilt once.</li>
+</ul>
+<h2 id="december-6-2026"><a class="header" href="#december-6-2026">December 6, 2026</a></h2>
+<ul>
+<li>The GHCs haskell.nix builds itself (all but <code>ghc914-sh</code>) have a
+<code>.small</code> variant (<code>haskell-nix.compiler.ghc9142.small</code>): the same
+compiler built without profiling libraries or Haddock documentation,
+for dev shells, container images and CI caches.  It is a separate GHC
+build.  Use it as a toolchain rather than as a project’s
+<code>compiler-nix-name</code>: it lists no profiled RTS ways, which
+haskell.nix’s eval-time stand-in for GHC assumes.  The GHC derivation
+also takes <code>enableHaddockDocs ? true</code>, and <code>enableLibraryProfiling = false</code> now takes effect for hadrian builds (GHC 9.4 and later),
+which used to ignore it.  Existing compilers are unchanged.</li>
+</ul>
+<h2 id="december-2-2026"><a class="header" href="#december-2-2026">December 2, 2026</a></h2>
+<ul>
+<li>Added GHC 9.14.2 (<code>ghc9142</code>).  <code>ghc914</code> (and <code>ghc914llvm</code>) now
+mean 9.14.2, and <code>ghc9141</code> now warns that 9.14.2 is the latest 9.14
+release.</li>
+</ul>
+<h2 id="december-1-2026"><a class="header" href="#december-1-2026">December 1, 2026</a></h2>
+<ul>
+<li>
+<p>A component’s haddock derivation now uses only the <code>doc</code> output of
+its dependencies’ haddock derivations.  It used to read their docs
+package DBs from their <code>configFiles</code> output too, which a
+<code>shellFor { withHoogle = true; }</code> does not keep alive: once the
+garbage collector had removed those, any change below a package
+rebuilt the haddock derivation of every package in the closure, docs
+included (Nix warned “rewriting hashes in ‘…-haddock’; cross
+fingers”, #1063).  The links to transitive dependencies’ docs are now
+listed in each haddock derivation’s <code>doc</code> output
+(<code>nix-support/haddock-links</code>).  Every haddock derivation is rebuilt
+once.</p>
+</li>
+<li>
+<p>A blank line, or a comment that is not indented, inside a
+<code>source-repository-package</code> or <code>repository</code> stanza in <code>cabal.project</code>
+no longer ends the stanza (cabal skips such lines).  The fields after
+it (<code>tag</code>, <code>subdir</code>, <code>--sha256</code>, <code>url</code>, <code>secure</code>, …) were dropped, so
+the project failed with a missing attribute or a plan for the wrong
+subdirectories.  For #1952.</p>
+</li>
+<li>
+<p>The per-GHC attributes of a nix-tools toolset
+(<code>haskell-nix.nix-tools.ghc967</code> and the like) are removed.  They were
+deprecated in August 2023 (#2010), when nix-tools started being built
+with a single GHC; since then each one just returned the toolset it
+belonged to and printed a warning.  Use the toolset
+(<code>haskell-nix.nix-tools</code>) directly, or <code>nix-tools-set { compiler-nix-name = ...; }</code> to build nix-tools with a particular GHC.</p>
+</li>
+<li>
+<p>A <code>source-repository-package</code> without a <code>--sha256</code> is now fetched with
+its git submodules (and without applying <code>export-ignore</code>), as
+<code>fetchgit</code> fetches it once a <code>--sha256</code> is added.  The <code>--sha256</code>
+haskell.nix suggests is worked out from that fetch, so for a
+repository with submodules the suggestion never matched, and the
+package was missing the submodules’ files.  The submodules now have
+to be reachable when the project is evaluated.  For #1219.</p>
+</li>
+<li>
+<p>When <code>cabal.project</code> names a package location that does not exist, a
+glob that matches nothing, or a directory with no <code>.cabal</code> file, the
+plan-nix build now asks whether it is a new package that git does not
+track yet: a flake or <code>cleanGit</code> source only has the files git
+tracks.  This changes every project’s plan-nix derivation, so plans
+are made again once.  For #1047.</p>
+</li>
+<li>
+<p>The v1 builder now runs the hsc2hs a cabal project’s plan chose for
+a package that asks for one as a build tool (<code>build-tool-depends: hsc2hs:hsc2hs</code>, or the legacy <code>build-tools: hsc2hs</code>), as cabal
+v2-build does, instead of always the compiler’s.  The exception is
+haskell.nix’s patched hsc2hs (<code>usePatchedHsc2hs</code>), which every plan is
+offered and gets whenever its version suits: a native build still uses
+the compiler’s in its place, and a cross build uses it as before.  So a
+project whose plan picks the patched hsc2hs is unchanged; one whose plan
+picks another (its constraints, <code>usePatchedHsc2hs = false</code>, or its own
+<code>active-repositories</code> without <code>haskell-nix-hsc2hs</code>) now builds that
+hsc2hs and uses it, natively and cross (except a Windows cross build
+and an hsc2hs older than 0.68.8, which has no <code>--via-asm</code>).  Stack
+projects are unchanged.
+For #1772.</p>
+</li>
+<li>
+<p>A local <code>build-type: Configure</code> package (in the project, or a
+<code>source-repository-package</code>) whose source has <code>configure.ac</code> but no
+generated <code>configure</code> script now gets one: haskell.nix runs
+<code>autoreconf -fi</code> before configuring it, where it used to fail with
+“configure script not found”.  This is the new
+<code>packages.&lt;name&gt;.package.autoreconf</code> option, which defaults to
+whether the source needs it (Hackage sdists ship <code>configure</code>, so other
+packages are unchanged).  Set it yourself where that cannot be worked
+out at evaluation time, such as a <code>source-repository-package</code> with a
+<code>--sha256</code>.  With <code>builderVersion = 2</code> it does not cover
+<code>source-repository-package</code>s, which cabal builds from an sdist that
+leaves out an unlisted <code>configure</code>.</p>
+</li>
+<li>
+<p>Stack projects take hashes from their <code>stack.yaml.lock</code>.  An archive
+<code>extra-dep</code> without a <code>sha256</code> (or <code># nix-sha256</code>, or <code>sha256map</code>
+entry) is fetched with the <code>sha256</code> the lock records for its URL, and
+a resolver given as a URL with the snapshot’s <code>sha256</code> from the lock
+when <code>resolverSha256</code> is not set.  So under pure evaluation (flakes,
+Hydra) these no longer need a hash spelled out.  Git <code>extra-deps</code>
+still do: their lock entries hold a pantry tree key, not a hash Nix
+can check.  Also, with a resolver fetched by URL, <code>project.stack-nix</code>
+is no longer regenerated whenever any file of the project changes.</p>
+</li>
+<li>
+<p>A <code>cabal.project</code> can use a local no-index repository (<code>repository</code>
+with <code>url: file+noindex:///...</code>, a directory of package tarballs).
+Pass the directory in with <code>inputMap</code>, keyed by the <code>url</code>; see
+“Local no-index repositories” in the source repository hashes
+tutorial.  It used to be treated as a Hackage-style repository
+(<code>00-index.tar.gz ... does not exist</code>), or, without an <code>inputMap</code>
+entry, cabal could not write its cache into the read-only <code>CABAL_DIR</code>
+and the solver saw none of its packages.</p>
+</li>
+<li>
+<p>A <code>sha256map</code> entry now takes precedence over a <code>--sha256</code> comment in
+<code>cabal.project</code>, for both <code>source-repository-package</code> and
+<code>repository</code> stanzas.  A wrong hash in a <code>cabal.project</code> you cannot
+edit (one shipped on Hackage, or another project’s) can now be
+corrected with <code>sha256map</code>; before, the comment always won.  For
+#2305.</p>
+</li>
+</ul>
+<h2 id="november-30-2026"><a class="header" href="#november-30-2026">November 30, 2026</a></h2>
+<ul>
+<li>
+<p><code>stack-to-nix</code> has a <code>--prune-cache</code> flag.  The cache file
+(<code>.stack-to-nix.cache</code> by default) only ever grows, keeping the
+entries of git and archive dependencies long gone from the
+<code>stack.yaml</code>.  With <code>--prune-cache</code> it is rewritten to hold only the
+entries this <code>stack.yaml</code> used, so give any other <code>stack.yaml</code>
+sharing the cache file its own <code>--cache FILE</code>.  This needs the next
+nix-tools release: haskell.nix uses the pinned prebuilt one.</p>
+</li>
+<li>
+<p>nix-tools’ <code>plan-to-nix --full</code> and <code>stack-to-nix --full</code> (which
+haskell.nix runs for local packages) no longer write each component’s
+<code>modules</code> list.  haskell.nix has not read it since the coverage report
+stopped using it (#1484), and it made the generated Nix, and so a
+materialized plan, change whenever a module was added or removed.  The
+<code>modules</code> component option is still accepted, so Nix generated by an
+older nix-tools evaluates as before.  This takes effect with the next
+nix-tools (and nix-tools-sh) release: a project that materializes its
+plan and sets <code>checkMaterialization = true</code> then has to update its
+materialized files once.  For #696.</p>
+</li>
+</ul>
+<h2 id="november-26-2026"><a class="header" href="#november-26-2026">November 26, 2026</a></h2>
+<ul>
+<li><code>ghc914-sh</code>’s boot libraries now have ordinary hashed unit ids
+(<code>base-4.22.1.0-&lt;hash&gt;</code> rather than <code>base-4.22.1.0</code>), both in the
+compiler’s own package database and when a <code>-target</code> cross project
+builds them for its target.  They come from a package repository of
+GHC’s boot packages instead of being listed as local packages, which
+made cabal name every unit above them after its package id.  <code>ghc</code>
+itself keeps its bare id (<code>ghc-9.14</code>): the compiler binary looks the
+library up by that id for plugins, on every target.  A plan whose build
+tool has a bare id (only possible for a tool depending on a local
+package under <code>inplace-builds: False</code>) is now an evaluation error
+rather than a tool rebuilt in every slice.  <code>v2-cabal-install</code> now
+pins stable-haskell/cabal <code>hkm/sh-merge3-ports</code>: haskell.nix’s cabal
+changes rebased onto the current <code>stable-haskell/merge</code> (73d3ffda3),
+without the change that reused receipts of local packages.  The two
+wrapper compilers whose binary links a <code>ghc-internal</code> other than the
+one they build for (stage1 and the <code>-target</code> wrapper) no longer report
+it in <code>ghc --info</code>, so cabal does not pin <code>ghc-internal</code> to a unit
+their package databases can never have.  The new
+<code>v2-cabal-install</code> rebuilds every v2 slice once, the <code>ghc914-sh</code>
+compilers included.</li>
+<li>A <code>ghc914-sh</code> cross project that sets its own
+<code>active-repositories</code> now has to list <code>ghc-boot-target:override</code> in
+it: the target’s boot libraries come from that repository, and
+without it cabal can pick Hackage’s <code>base</code>, <code>ghc-internal</code>, … for
+the target instead.  See
+<a href="https://ican-group.github.io/haskell.nix/tutorials/cross-compilation.html#targets">Cross compilation</a>.</li>
+</ul>
+<h2 id="november-25-2026"><a class="header" href="#november-25-2026">November 25, 2026</a></h2>
+<ul>
+<li>A v2 <code>shellFor</code> for a stable-haskell (<code>ghc914-sh</code>) cross target now
+lets <code>cabal build</code> reuse the shell’s prebuilt build-machine packages:
+a custom <code>Setup.hs</code>’s <code>setup-depends</code>, and build tools.  cabal
+compiles such a <code>Setup.hs</code> with the build compiler and runs it on the
+build machine, but it rebuilt all of those packages from source (and,
+without a build-machine linker in the shell, failed).  The shell’s
+cabal store now has them under <code>build/&lt;platform&gt;/</code>, where cabal looks
+for build-machine packages, kept apart from the target’s under
+<code>host/&lt;platform&gt;/</code>.  The shell also gives cabal the build machine’s
+<code>pkg-config</code>.  <code>v2-cabal-install</code> moves to a stable-haskell cabal
+commit that stops it planning build-machine packages inplace (or, in
+slices, naming them after their package id) when the project builds
+a package of the same name for the target (<code>system-cxx-std-lib</code>).
+This rebuilds every v2 slice, the ghc914-sh compilers included,
+once.  For #1388.</li>
+</ul>
+<h2 id="november-24-2026"><a class="header" href="#november-24-2026">November 24, 2026</a></h2>
+<ul>
+<li>
+<p>With <code>builderVersion = 2</code>, a cross-compiling <code>shellFor</code> (for
+instance <code>crossPlatforms = p: [ p.ghcjs ]</code>) whose packages have a
+custom <code>Setup.hs</code> now has its <code>cabal</code> compile that <code>Setup.hs</code> with the
+build compiler (the same GHC version, for the build machine), as the
+v2 slices already do.  The setup then runs on the build machine, and
+its <code>setup-depends</code> come from the shell’s cabal store.  The shell’s
+cabal used to compile it with the cross compiler, for the host: it
+rebuilt every non-boot <code>setup-depends</code> from Hackage (or failed
+offline), and only a ghcjs setup could run at all (under node).  The
+<code>&lt;target&gt;-cabal</code> wrapper passes <code>--with-build-compiler</code>,
+<code>--with-build-hc-pkg</code> and <code>--with-build-pkg-config</code> for this.  Shells
+without a custom setup in their dependencies, native shells and
+stable-haskell (<code>ghc914-sh</code>) shells are unchanged.  The v1 cross
+<code>cabal</code> wrapper (<code>&lt;target&gt;-cabal</code>) also passes <code>--with-hc-pkg</code>,
+without which cabal could not find the cross <code>ghc-pkg</code>.</p>
+</li>
+<li>
+<p>ghcjs compilers (mainline GHC, <code>crossSystem = ghcjs</code>) are now built
+with alex 3.4.0.1 instead of 3.2.7.1.  The lexers alex 3.2.7.1
+generates read past the start of a table, which the JavaScript
+backend turns into <code>RangeError: Offset is outside the bounds of the DataView</code>: a ghcjs program could not lex any <code>.cabal</code> file with
+Cabal-syntax (a custom <code>Setup</code> compiled for ghcjs, as a v1 cross
+shell’s <code>cabal</code> does, always failed its <code>configure</code>).  Other
+compilers are unchanged.</p>
+</li>
+<li>
+<p><code>shellFor</code> and <code>ghcWithPackages</code> (including on Stackage snapshots,
+<code>haskell-nix.snapshots."lts-…".ghcWithPackages</code>) no longer expose two
+copies of a package GHC ships when the plan builds it from source
+(every snapshot package, or a <code>constraints: text source</code>).  GHC’s
+copy used to stay exposed next to the built one, so imports of its
+modules failed with “Ambiguous module name”.  GHC’s copy is now
+hidden; it stays in the package database for the other packages GHC
+ships that depend on it.</p>
+<p>Those packages are hidden too (for instance GHC’s <code>parsec</code>, <code>Cabal</code>,
+<code>process</code> and <code>directory</code> once <code>text</code> or <code>bytestring</code> is rebuilt):
+exposed, they mixed with the built copy and failed with “Couldn’t
+match type <code>Text' with </code>Text’”.  Importing one of their modules now
+reports a hidden package instead.  Add the package to the shell (for
+<code>ghcWithPackages</code>, to the list) to get a copy built against the
+rebuilt packages, or pass <code>-package &lt;name&gt;</code> to use GHC’s copy as
+before.</p>
+</li>
+<li>
+<p>New project argument <code>hpack</code> chooses the hpack that turns
+<code>package.yaml</code> files into <code>.cabal</code> files for a cabal project with
+<code>supportHpack = true</code>, instead of the one in nix-tools.  It takes a
+version, such as <code>hpack = "0.38.1";</code>, other <code>haskell-nix.tool</code>
+arguments, or a derivation.  When it is set, it runs on the project
+source in a step of its own, and the <code>.cabal</code> files it writes are what
+plan-to-nix reads and what the packages are built with (the builders no
+longer run hpack for them), so plan and build agree.  Editing a source
+file does not re-plan the project unless a generated <code>.cabal</code> file
+changes.  Stack projects ignore it.  Projects that do not set it build
+exactly what they did before.</p>
+</li>
+<li>
+<p>New <code>stackProject</code> option <code>gitExtraDepsLocal</code> (default <code>false</code>).  When
+set, the packages from the stack.yaml’s git <code>extra-deps</code> get
+<code>package.isLocal</code> (but not <code>package.isProject</code>), the same as a
+<code>cabal.project</code> <code>source-repository-package</code>; git packages from a custom
+snapshot do not (they are told apart by url, commit and subdir, and a
+package whose source comes from a later snapshot entry of the same name
+stays non-local).  <code>selectLocalPackages</code>, and so <code>shellFor</code>’s default
+<code>packages</code>, then include them: the shell provides their dependencies
+(and those of their test suites and benchmarks) and leaves out the
+packages themselves and the packages that depend on them, for cabal to
+build from the source a <code>cabal.project</code> next to the stack.yaml points
+at.  <code>localPackages</code> module options apply to them too.  Without the
+option nothing changes.</p>
+</li>
+<li>
+<p>A tool in <code>shellFor</code>’s <code>tools</code>, a project’s <code>shell.tools</code>,
+<code>project.tools</code> or <code>haskell-nix.tool</code>/<code>tools</code> can now be a derivation,
+which is used as it is (with the default builder as well as with
+<code>builderVersion = 2</code>; <code>tools.hoogle</code> too).  <code>tools.cabal = "v2-cabal-install"</code> asks for haskell.nix’s own cabal-install (the
+same derivation as <code>project.v2-cabal-install</code>) for the project’s
+<code>evalSystem</code>, in shells of either builder and in a project’s <code>shell</code>
+argument.  It gives a default-builder shell a cabal-install that can
+reuse the shell’s pre-built packages for dependencies on public
+sub-libraries (<code>build-depends: pkg:sublib</code>).  The cabal-install from
+Hackage cannot, and rebuilds such packages from source
+(haskell/cabal#6039).  See “Why does <code>cabal build</code> in my shell
+rebuild a dependency that has public sub-libraries?” in
+<code>docs/troubleshooting.md</code>.</p>
+</li>
+<li>
+<p>A tool given both in a project’s <code>shell.tools</code> and in <code>shellFor</code>’s
+<code>tools</code> is now merged by these rules: <code>"latest"</code> and <code>{}</code> give way to
+any other definition; a derivation wins over a version or module
+spec (with a warning when that discards a pin); two different
+derivations or two different version strings are an error (use
+<code>lib.mkForce</code> to pick one).  Two version strings used to be
+concatenated, and a string and a derivation could not be merged at
+all.</p>
+</li>
+<li>
+<p>With <code>builderVersion = 2</code>, the <code>doCoverage</code> module option on its own
+no longer fails silently.  v2 builds only produce coverage when it is
+in the plan, i.e. <code>coverage: True</code> in <code>cabal.project</code> or
+<code>cabalProjectLocal</code>, so <code>coverageReport</code> / <code>projectCoverageReport</code> now
+fail with a message saying what to add instead of producing an empty
+report (for libraries and for the test suites whose checks they run),
+and instantiating such a component of a local package prints the same
+message as a warning.  Dependencies are flagged
+(<code>coverageIgnored</code>) but not warned about.</p>
+</li>
+<li>
+<p>The flake’s coverage jobs (<code>flake.doCoverage</code>,
+<code>haskellLib.projectCoverageCiJobs</code>) work again.</p>
+<ul>
+<li>With <code>builderVersion = 2</code> (read from the coverage project, so a
+<code>coverageProjectModule</code> that sets it counts) they add
+<code>package &lt;name&gt;\n  coverage: True</code> for the selected packages to
+<code>cabalProjectLocal</code>; before, their reports were empty.  To leave a
+package out, put <code>package &lt;name&gt;\n  coverage: False</code> in
+<code>coverageProjectModule</code>’s <code>cabalProjectLocal</code>, or narrow the
+package selector.</li>
+<li>With <code>builderVersion = 1</code> their <code>doCoverage</code> no longer conflicts with
+the global <code>doCoverage</code> default (“conflicting definition values”).
+To leave a package out, set its <code>doCoverage = false</code> with a plain
+definition (or <code>mkForce</code>): a <code>mkDefault</code> has the same priority as the
+project-wide default and loses to the jobs’ setting.  This also makes
+<code>projectCoverageCiJobs</code> work for stack projects.</li>
+<li>They leave out the compiler’s boot packages even when the selector
+picks them.  A stable-haskell cross compiler (ghc914-sh for a cross
+target) builds <code>rts</code>, <code>ghc-internal</code>, <code>base</code>, … from source as local
+packages, so <code>selectProjectPackages</code> returns them too, and coverage on
+<code>ghc-internal</code> panics GHC.</li>
+</ul>
+</li>
+<li>
+<p>New <code>project.projectHaddock</code>: the haddock docs of all the project’s own
+libraries and sub-libraries in one directory (<code>share/doc/&lt;name&gt;/html</code>)
+with a combined contents page and index, like <code>cabal haddock-project</code>.
+It reuses the components’ <code>.doc</code> outputs.  Links between the project’s
+packages are relative, so that part can be published as it is; links to
+dependencies still point at their docs in the store.</p>
+</li>
+<li>
+<p><code>builderVersion = 2</code> doc slices (<code>.doc</code> with <code>documentation: True</code>)
+register their docs’ real store paths in <code>haddock-interfaces</code> and
+<code>haddock-html</code>.  Links to a dependency’s docs now point at the
+dependency’s own <code>.doc</code> slice; they pointed into the consumer’s copy of
+it, which the consumer deletes, so every such link was broken.  A
+sub-library’s interface is now found too (its fields pointed one
+directory too high), so a library’s docs link to its sub-libraries’
+docs.  A doc slice also drops the plain twin of each dependency that
+comes in with its own <code>.doc</code> slice: which of the two the solver took
+depended on their unit-id hashes, so on some platforms haddock linked
+to the plain twin’s (missing) docs.  This rebuilds the doc slices of
+projects that set <code>documentation: True</code>; nothing else.</p>
+</li>
+<li>
+<p>New docs page, Project options: every argument of <code>cabalProject'</code>,
+<code>stackProject'</code> and <code>project'</code>, and of their <code>shell</code> and <code>flake</code>
+submodules, with its type, default and description.  It is generated
+from the modules, like the Module options page.  Options that had no
+description now have one.  The Module options page now lists the
+package options once (as <code>packages.&lt;name&gt;.*</code>), not once for each
+package that a built-in module configures, and lists the component
+options under <code>components.library</code> only.</p>
+</li>
+<li>
+<p>New flake-parts module, <code>haskellNix.flakeModules.default</code> (see
+“Using flake-parts” in the docs).  <code>perSystem.haskellNix.projects.&lt;name&gt;</code>
+takes the arguments of <code>project'</code>, and the projects’ packages, apps,
+checks, dev shells, <code>hydraJobs</code> and <code>ciJobs</code> become the flake’s (the
+<code>default</code> project’s under their own names, the others’ with
+<code>&lt;name&gt;:</code> in front).  <code>perSystem.haskellNix.hydraJobs</code> adds more
+jobs.  The flake template (<code>nix flake init --template github:ican-group/haskell.nix</code>) and <code>hix init</code> now write a flake-parts
+<code>flake.nix</code>, which also no longer needs its own <code>nixpkgs</code> and
+<code>nixpkgs-2605</code> inputs.  Existing <code>flake.nix</code> files are unaffected.</p>
+</li>
+<li>
+<p>Every option on the Module options page now has a description (the
+package, component and package-set options), saying when
+<code>builderVersion = 2</code> ignores it.  Options that are only plumbing
+between haskell.nix’s own modules (the plan data, settings copied from
+the project, the Hackage index) are marked internal and left off the
+page.</p>
+</li>
+<li>
+<p><code>builderVersion = 2</code> shells now make cabal’s cache directory for the
+local <code>haskell-nix-hsc2hs</code> package repository that their
+<code>cabal.project.local</code> names.  cabal does not make it itself, so in a
+home that had not used it before, <code>cabal update</code> and <code>cabal build</code>
+failed with <code>.../packages/haskell-nix-hsc2hs/hackage-security-lock: openFile: does not exist</code>.</p>
+</li>
+<li>
+<p>Stack projects can use archive <code>extra-deps</code> (and custom snapshot
+<code>packages</code>): <code>archive:</code> or the older <code>url:</code> entries (with <code>subdirs</code>,
+pantry’s <code>sha256</code> of the archive or a <code># nix-sha256</code> of the unpacked
+tree) and bare <code>http(s)</code> URLs.  They used to stop <code>stack-repos</code> with
+<code>key "git" not found</code>, and a bare URL was taken for a local directory.
+This needs the next nix-tools release: until haskell.nix pins it, the
+pinned <code>stack-repos</code> and <code>stack-to-nix</code> still reject them.  See
+“Archives” in the source repository hashes tutorial.</p>
+</li>
+</ul>
+<h2 id="november-20-2026"><a class="header" href="#november-20-2026">November 20, 2026</a></h2>
+<ul>
+<li><code>source-repository-package</code>s with an ssh location (<code>ssh://...</code>,
+<code>git+ssh://...</code>, <code>ssh+git://...</code> or <code>[user@]host:path</code>) are now
+fetched with <code>builtins.fetchGit</code>, which runs as you and uses your ssh
+agent and config, so private repositories work.  They used to go to
+<code>fetchgit</code> whenever a <code>--sha256</code> was given, and its build sandbox has
+no <code>ssh</code> (“error: cannot run ssh”).  Submodules are included.  A
+<code>--sha256</code> is optional; one that is given is checked and gives the
+source <code>fetchgit</code>’s store path.  <code>tag</code> may also be a tag, branch or
+abbreviated hash (outside pure evaluation).  An scp-like location is
+fetched as <code>ssh://[user@]host/path</code>.  Evaluation needs ssh access (or
+Nix’s fetcher cache): the source is no longer a fixed-output derivation
+a binary cache could provide, and restricted evaluation (Hydra,
+non-flake) refuses ssh fetches.  Use <code>inputMap</code> for those.  See
+<code>docs/tutorials/source-repository-hashes.md</code>.</li>
+<li><code>project.flake</code> (<code>haskellLib.mkFlake</code>) no longer builds, in <code>ciJobs</code>
+and <code>hydraJobs</code>, a sub-library that only components left out of the
+build use, such as a private library used only by test suites when the
+plan disables them (<code>configureArgs = "--disable-tests"</code>) or by a
+component that is not buildable, or only by another such sub-library.
+cabal still plans such a sub-library, but nothing that is built needs
+it.  It stays in the flake’s <code>packages</code> (so
+<code>nix build .#pkg:lib:sublib</code> works), and a sub-library that nothing
+uses at all is still built, since it may be a public one.  Stack
+projects leave nothing out.  Set <code>flake.ciSkip = [];</code> in the project
+(or pass <code>ciSkip = [];</code> to <code>project.flake</code>) to build them all.</li>
+<li>The flake template (<code>nix flake init --template github:ican-group/haskell.nix</code>)
+and <code>hix init</code> now list <code>https://cache.zw3rk.com</code> (key
+<code>loony-tools:pr9m4BkM/5/eSTZlkQyRt57Jz7OMBxNSUiMC4FkcNfk=</code>) next to
+<code>https://cache.iog.io</code> in their <code>nixConfig</code>.  It holds every compiler
+<code>haskell.nix</code> CI tests; <code>cache.iog.io</code> only has the ones IOG uses.  The
+getting started guide’s binary cache section covers both caches, and a
+new “Caching your project’s builds” page explains how to push a
+project’s evaluation-time builds (<code>plan-nix</code>, <code>roots</code>) along with its
+packages.</li>
+</ul>
+<h2 id="november-19-2026"><a class="header" href="#november-19-2026">November 19, 2026</a></h2>
+<ul>
+<li>
+<p>New <code>projectPackages</code> and <code>localPackages</code> module options set package
+options for all of the project’s own packages (<code>package.isProject</code>) or
+all local packages (<code>package.isLocal</code>, which also includes
+<code>source-repository-package</code>s) without listing them, for instance
+<code>modules = [{ projectPackages.ghcOptions = [ "-Werror" ]; }]</code> to use
+<code>-Werror</code> only in Nix builds.  See the Modules section of
+<code>docs/reference/library.md</code>.</p>
+</li>
+<li>
+<p>Each package now has an <code>sdist</code> attribute
+(<code>project.hsPkgs.&lt;pkg&gt;.sdist</code>), the tarball <code>cabal sdist</code> makes for
+it.  It needs no compiler and no dependencies, and fails if the
+<code>.cabal</code> file lists a file that is not in the source.</p>
+</li>
+<li>
+<p><code>project.flake</code> (and <code>haskellLib.mkFlake</code>) now adds <code>packages.default</code>
+and <code>apps.default</code> when the project directory (the one holding
+<code>cabal.project</code> or <code>stack.yaml</code>) is itself a package’s directory, so
+a bare <code>nix build</code> or <code>nix run</code> works, taking its target from the
+same package a bare <code>cabal build</code> or <code>cabal run</code> would.
+<code>packages.default</code> is that package’s executable when it has exactly
+one, and otherwise its library; <code>apps.default</code> is that executable.
+Nothing is added when there is no such package or no single choice,
+nor to cross or variant (prefixed) flakes.  A <code>default</code> passed in
+<code>packages</code> or <code>apps</code> wins.  To turn it off set <code>flake.doDefaults = false</code> (or pass <code>doDefaults = false</code>, <code>defaultPackage = null</code> or
+<code>defaultApp = null</code> to <code>haskellLib.mkFlake</code>).  <code>ciJobs</code> and
+<code>hydraJobs</code> do not get a second copy of the component.</p>
+</li>
+<li>
+<p>Local files a <code>cabal.project</code> (or <code>cabalProjectLocal</code>) pulls in with
+<code>import:</code> are now kept in the source used to compute the plan, whatever
+their names, and so are the files they import in turn.  Before only
+<code>.cabal</code> and <code>package.yaml</code> files were kept, so cabal failed with
+<code>withBinaryFile: does not exist</code> for the imported file.  Projects
+without local imports get the same plan as before.  Imported files are
+used as they are, so a <code>source-repository-package</code> or <code>repository</code>
+stanza in one is reported as an error (move it to the project file or
+<code>cabalProjectLocal</code>, where <code>sha256map</code>/<code>inputMap</code> apply).</p>
+</li>
+<li>
+<p>New component option <code>generateOptparseApplicativeCompletions</code> (and
+<code>haskellLib.addOptparseApplicativeCompletions</code>) installs bash, zsh and
+fish completion scripts for an exe built with optparse-applicative:</p>
+<pre><code>packages.my-pkg.components.exes.my-exe.generateOptparseApplicativeCompletions = true;
+</code></pre>
+<p>The scripts are made in a separate derivation that links to the exe,
+so this does not rebuild it, and are installed with nixpkgs’
+<code>installShellCompletion</code>.  When cross compiling the exe runs under
+the component’s <code>testWrapper</code> (emulator); without one the exe is left
+without completions.  Set it per exe or per package, not project-wide
+(that would include build tools such as <code>alex</code>).</p>
+</li>
+<li>
+<p><code>shellFor</code> now includes the libraries of the project’s <code>extra-packages</code>
+in the shell’s package db.  They are in the plan, but nothing depends
+on them, so <code>cabal build</code> never builds them and an <code>exactDeps = true</code>
+shell could not use them at all.  Set <code>includeExtraPackages = false</code>
+to leave them out.  Under <code>builderVersion = 2</code> they are added to the
+shell’s composed cabal store.</p>
+</li>
+<li>
+<p>A <code>builderVersion = 2</code> shell with <code>exposePackagesVia = "ghc-pkg"</code> no
+longer fails to build when every dependency is a boot package (the
+composed store has no package db; an empty one is used).</p>
+</li>
+</ul>
+<h2 id="november-8-2026"><a class="header" href="#november-8-2026">November 8, 2026</a></h2>
+<ul>
+<li>A v2 slice’s pkg-config table now holds only the names declared by the
+packages its solver can meet (its own, its staged build-tool and
+metadata sources, and its dep slices’), instead of the whole nixpkgs
+mapping.  A change to a mapping entry, such as an overlay adding to
+<code>haskell-nix.extraPkgconfigMappings</code>, now rebuilds only the slices
+whose closure declares that name.  Previously every slice changed
+with any mapping, so no v2 slice Hydra built (CI adds a <code>libsodium</code>
+mapping) matched a user’s evaluation, and none could be substituted.
+Now only slices that use a remapped name differ, and those really are
+different builds (under CI’s overlay, slices that use <code>libsodium</code> are
+built against <code>libsodium-18</code>).</li>
+<li>v1 components and setups no longer carry the mapping’s metadata in
+their pkg-config wrapper (<code>cabalPkgConfigWrapperReal</code>).
+<code>cabalPkgConfigWrapper</code> keeps the whole map and is now used only by
+the v2 shell; overriding it no longer affects component builds.</li>
+<li>Every v2 slice, and every v1 component or setup with
+<code>pkgconfig-depends</code>, rebuilds once.</li>
+</ul>
+<h2 id="november-5-2026"><a class="header" href="#november-5-2026">November 5, 2026</a></h2>
+<p><code>builderVersion = 2</code> and the stable-haskell GHCs:</p>
+<ul>
+<li>The v2 builder’s cabal-install (<code>haskell-nix.v2-cabal-install</code>) and
+the fork nix-tools that make v2 plans (<code>nix-tools-unchecked-sh</code>) now
+come from stable-haskell’s <code>merge</code> branch, cabal-install 3.19.0.0.
+UnitIds change, so every slice rebuilds once.</li>
+<li>That cabal uses the normal cabal store rather than a project-local
+<code>dist-newstyle/store</code>, so the v2 shell now seeds the store <code>cabal path --store-dir</code> reports (usually <code>~/.cabal/store</code>).
+<code>haskell-nix-cabal-store-sync</code> takes that store dir, not a build dir,
+as its optional argument.</li>
+</ul>
+<h2 id="october-25-2026"><a class="header" href="#october-25-2026">October 25, 2026</a></h2>
+<ul>
+<li>Removed the <code>haskell-nix</code> knobs <code>emulatorNativeBuilderPackages</code> and
+<code>emulatorNativeBuilderTH</code>.  Template Haskell slices, the <code>base</code> and
+<code>th-orphans</code> slices and the native GHC 9.14 library no longer get
+<code>emulatorSystemFeatures</code>: built on emulated (<code>nix-linux-builder</code>)
+hosts they all passed.  <code>emulatorSystemFeatures</code> now applies only to
+checks for hosts matching <code>emulatorNativeBuilderCheck</code>, by default
+32-bit x86 Linux, whose exes cannot run under Rosetta.
+<code>usesTemplateHaskell</code> stays: it still selects <code>-fexternal-interpreter</code>
+for dynamically linked musl hosts.</li>
+</ul>
+<h2 id="october-22-2026"><a class="header" href="#october-22-2026">October 22, 2026</a></h2>
+<p>haskell.nix, hackage.nix and stackage.nix have moved from
+<code>github:input-output-hk</code> to <code>github:ican-group</code>.  The old URLs keep
+working through GitHub’s redirect, but projects whose <code>flake.lock</code>,
+<code>nix/sources.json</code> (niv) or <code>npins/sources.json</code> still name the old owner
+for <code>haskell.nix</code>, <code>hackage.nix</code> or <code>stackage.nix</code> now get an evaluation
+warning listing those pins and how to fix each one.  Set
+<code>silenceOrgMoveWarning = true;</code> in the project to hide it.</p>
+<p>To move a project, change <code>input-output-hk</code> to <code>ican-group</code> in its pins
+(eg. <code>inputs.haskellNix.url = "github:ican-group/haskell.nix";</code>) and
+update the lock.</p>
+<p>haskell.nix’s own references use the new owner too, including the ones
+it hands to users: the <code>hix init</code> and <code>haskell-nix</code> flake templates, the
+<code>hix</code> project boilerplate, the <code>fetchTarball</code> default in nix-tools’
+generated <code>default.nix</code> (from the next nix-tools release), and the
+documentation, now at <a href="https://ican-group.github.io/haskell.nix/">https://ican-group.github.io/haskell.nix/</a>.</p>
+<h2 id="october-16-2026"><a class="header" href="#october-16-2026">October 16, 2026</a></h2>
+<p>New compiler: <code>ghc914-sh</code>, GHC 9.14 from the stable-haskell fork, built
+with the stable-haskell Makefile rather than hadrian, and its boot
+libraries built by haskell.nix’s v2 builder.  Projects using it get
+<code>builderVersion = 2</code> by default (v1 cannot build against the fork’s boot
+packages).  It ships no shared libraries (<code>enableShared = false</code>), no
+haddock for cross targets and no DWARF build, and the tests that need
+those are skipped for it.</p>
+<p>Breaking changes around the eval platform (the platform <code>cabal</code> /
+<code>nix-tools</code> run on during plan construction).  Everything that used to
+take a nixpkgs for this now takes a system string, <code>evalSystem</code>, and
+reuses one memoised nixpkgs per system:</p>
+<ul>
+<li>The project option <code>evalPackages</code> is deprecated: set
+<code>evalSystem = "&lt;system&gt;"</code> instead.  Setting <code>evalPackages</code> still works
+for now (its system becomes the eval system) but warns.</li>
+<li><code>haskell-nix.tool'</code> / <code>tools'</code> take an <code>evalSystem</code> string as their
+first argument.  A nixpkgs is still accepted, with a warning.</li>
+<li><code>haskell-nix.roots</code> takes <code>evalSystem</code>; its <code>evalPackages</code> argument is
+still accepted, with a warning.</li>
+<li>The compiler override argument <code>ghcEvalPackages</code> is gone.  Compilers
+now carry memoised per-eval-system variants: select
+<code>ghc.evalWith.${evalSystem}</code> (or <code>ghc.override { evalSystem = ...; }</code>).</li>
+<li><code>haskellLib.isNativeMusl</code> no longer classifies darwin → linux-musl
+(same CPU architecture) as <em>native</em> musl; it now additionally requires
+the build platform to be Linux, so those darwin-hosted builds take the
+cross-compilation path.</li>
+</ul>
+<p><code>haskell-nix.roots</code> (and <code>p.roots</code>) now also link the plan-nix
+derivations behind the compiler (hadrian, or stage1/stage2 for the
+stable-haskell GHCs; <code>hadrian-plan</code> is now <code>plan-hadrian</code>), the
+iserv-proxy projects, the v2 builder’s <code>cabal-install</code>, and the eval-time
+dummy ghc/ghc-pkg pair — each for the build system and, when
+<code>evalSystem</code> differs, an <code>-eval</code> twin.  Building <code>roots</code> in CI therefore
+caches everything a later evaluation needs to realise via IFD, so
+evaluators (e.g. hydra’s) substitute the plans instead of building them
+mid-eval.</p>
+<p><code>builderVersion = 2</code>:</p>
+<ul>
+<li>Slices are now built with the stable-haskell fork of cabal-install
+(3.17.0.1, <code>haskell-nix.v2-cabal-install</code>) for every compiler, not
+mainline 3.16.1.0, and v2 projects’ plans are made with the matching
+fork nix-tools (<code>nix-tools-unchecked-sh</code>), so the plan’s UnitIds are
+the ones the slices compute.  UnitIds change, so every slice rebuilds
+once.  v1 projects’ plans are unchanged.</li>
+<li>That cabal keeps a project-local store, <code>dist-newstyle/store</code>, and the
+v2 shell now seeds it there (under the project root, found as cabal
+finds it) rather than <code>~/.cabal/store</code>.  The shell’s generated
+<code>cabal.project.local</code> also goes to the project root, and names the
+build compiler, without which the fork cabal resolves its build stage
+(<code>base</code> and all) from hackage.</li>
+<li><code>shellFor</code>’s <code>tools.cabal = "latest"</code> now means the slice builder’s
+cabal-install, like <code>{}</code> already did: the newest one on hackage cannot
+reuse the slices.  The same derivation is <code>project.v2-cabal-install</code>,
+for shells not built with <code>shellFor</code>.</li>
+</ul>
+<p>Cross compilation:</p>
+<ul>
+<li>New component option <code>usesTemplateHaskell</code>, and new <code>haskell-nix</code>
+knobs <code>emulatorSystemFeatures</code>, <code>emulatorNativeBuilderPackages</code>,
+<code>emulatorNativeBuilderCheck</code> and <code>emulatorNativeBuilderTH</code> (plus
+<code>haskellLib.emulatorRunAttrs</code>), for build farms that need to keep
+emulator-run derivations (TH splices, test runs) off builders where
+the emulator is itself emulated.  <code>emulatorSystemFeatures</code> is empty
+by default, which turns the whole mechanism off.</li>
+<li>x86_64-linux cross builds use a user-mode-only qemu (9.1 – 11) with a
+patch for running under Rosetta, and the iserv-proxy input now
+follows <code>stable-haskell/iserv-proxy</code>.</li>
+<li>New <code>hyper-linux</code> flake input (<code>pkgs.hyper-linux</code>): on Apple Silicon
+it is the emulator for darwin → linux cross builds, running Template
+Haskell splices and cross-built test exes, where qemu-user does not
+exist.</li>
+<li>The linux-cross and mingw test wrappers now quote their arguments
+(<code>"$@"</code>), so arguments containing spaces reach the test exe intact.</li>
+</ul>
+<h2 id="august-17-2026"><a class="header" href="#august-17-2026">August 17, 2026</a></h2>
+<p><code>builderVersion = 2</code>: <code>shellFor</code>’s <code>tools.cabal</code> now defaults to the same
+cabal-install the slice builder uses, instead of solving for the newest one
+in the project’s hackage index.</p>
+<p>A UnitId is a hash of cabal-install’s own rendering of a package’s build
+inputs, so two cabal-install versions give the same package two different
+UnitIds.  When the shell’s <code>cabal</code> was not the one that built the slices it
+missed every unit in the composed cabal store and rebuilt the whole
+dependency tree from source — no error, just a shell that had quietly
+stopped doing the one thing it exists for.  That is what happened when
+cabal-install 3.18.1.0 reached hackage on August 15 while the slice builder
+stayed pinned to 3.16.1.0.</p>
+<p>Only projects that ask for <code>shell.tools.cabal</code> are affected, and only when
+they do not pin a version.  An explicit pin still wins; you now get a
+warning when it isn’t the version the slices were built with.</p>
+<p>The flakes we hand to users keep working on x86_64-darwin.  <code>hix init</code>, the
+<code>haskell-nix</code> flake template, the boilerplate behind <code>hix develop</code>/<code>build</code>/<code>run</code>, and the getting-started-flakes tutorial all follow
+<code>nixpkgs-unstable</code>, and nixpkgs 26.11 dropped that platform.  Because
+<code>flake-utils</code>’ <code>eachSystem</code> evaluates every listed system in order to
+collect its output names, the one unimportable system broke <code>nix develop</code>
+and <code>nix build</code> on <em>all</em> of them — not just on Intel macOS.  Generated
+flakes now take a <code>nixpkgs-2605</code> input and import it for x86_64-darwin
+only, the same per-system selection haskell.nix’s own <code>flake.nix</code> and
+<code>ci.nix</code> already make.</p>
+<h2 id="june-12-2026"><a class="header" href="#june-12-2026">June 12, 2026</a></h2>
+<p><code>builderVersion = 2</code>: test <code>checks</code> now run with more of the environment
+<code>cabal v2-test</code> would provide, so tests that read their package’s data,
+read source-relative files, or spawn build-tool executables work.</p>
+<p>The v2 check runs the installed test binary directly (rather than via
+<code>cabal v2-test</code>) in an empty directory with only the runtime libs on PATH,
+so <code>lib/check.nix</code> now additionally:</p>
+<ul>
+<li>sets each installed package’s <code>&lt;pkg&gt;_datadir</code> (the env var Cabal’s
+<code>Paths_&lt;pkg&gt;</code> consults) at the <code>share</code> dir the slice stages under
+<code>$out/store/ghc-*/&lt;unit&gt;/share</code>, so <code>getDataFileName</code> finds
+<code>data-files</code> (the compiled-in datadir points at an ephemeral
+build-time <code>cabal</code> dir);</li>
+<li>puts the component’s <code>build-tool-depends</code> (<code>executableToolDepends</code>,
+including same-package exes a test spawns) on <code>PATH</code>; and</li>
+<li>runs the test from a writable copy of the package source subdir, so
+tests that read source-relative files (golden files / fixtures) find
+them — mirroring v1, which unpacks <code>src</code> and <code>cd</code>s into it.</li>
+</ul>
+<p>All three happen before <code>preCheck</code>, so a project’s own <code>preCheck</code> can
+still override them.</p>
+<h2 id="june-9-2026"><a class="header" href="#june-9-2026">June 9, 2026</a></h2>
+<p>Derivations in the pkgconf → nixpkgs map (<code>lib/pkgconf-nixpkgs-map.nix</code>)
+may now carry a <code>pc-version</code> attribute, which <code>allPkgConfigWrapper</code>
+reports for <code>pkg-config --modversion</code> in preference to the derivation
+<code>.version</code>.</p>
+<p>This fixes a <code>builderVersion = 2</code> UnitId fork for packages whose <code>.pc</code>
+<code>Version:</code> field differs from the nixpkgs derivation <code>.version</code>.  The
+motivating case is <code>systemd</code>: <code>libsystemd.pc</code> reports only the major
+version (e.g. <code>258</code> / <code>259</code>) while the derivation <code>.version</code> carries a
+patch component (<code>258.5</code> / <code>259.3</code>).  plan-to-nix’s <code>allPkgConfigWrapper</code>
+reported the <code>.version</code>, while the real <code>pkg-config</code> a v2 build slice runs
+reports the <code>.pc</code> value; cabal folds the resolved pkgconfig-dep version
+into <code>pkgHashPkgConfigDeps</code>, so a <code>pkgconfig-depends</code>-using package (e.g.
+<code>libsystemd-journal</code>) got a different UnitId in the slice than plan-nix
+recorded, failing the slice’s expected-package check.</p>
+<p><code>systemd</code> is now overridden to set <code>pc-version</code> to its major version
+(matching the <code>.pc</code>).  The <code>pkgconf-pc-version</code> test verifies that every
+<code>pc-version</code> package agrees with what the real <code>pkg-config --modversion</code>
+returns.</p>
+<h2 id="may-23-2026"><a class="header" href="#may-23-2026">May 23, 2026</a></h2>
+<p><strong>Breaking change:</strong> <code>cabalProjectLocal</code> and <code>cabalProjectFreeze</code>
+no longer auto-load <code>cabal.project.local</code> / <code>cabal.project.freeze</code>
+from the project source.  The option types are now <code>lines</code>
+(default <code>""</code>) instead of <code>nullOr lines</code> with a <code>readFile</code>-based
+default.</p>
+<p>Projects that relied on the implicit <code>readFile</code> behaviour should
+set the option explicitly:</p>
+<pre><code class="language-nix">haskell-nix.cabalProject {
+  src = ./.;
+  cabalProjectLocal = builtins.readFile ./cabal.project.local;
+  cabalProjectFreeze = builtins.readFile ./cabal.project.freeze;
+  # ...
+}
+</code></pre>
+<p>Reasons for the change:</p>
+<ul>
+<li>The implicit IFD-based default forced every project that
+didn’t want it (notably internal <code>hadrian</code> and
+<code>ghc-extra-projects</code> builds) to set <code>cabalProjectLocal = null</code>
+explicitly just to suppress the read.</li>
+<li>The <code>nullOr lines</code> type prevented haskell.nix from merging
+project-level <code>cabalProjectLocal</code> content (<code>mkBefore</code> /
+<code>mkAfter</code>) with explicit user values, which the new
+platform-conditional defaults below rely on.</li>
+</ul>
+<p>Platform-conditional defaults are now injected into every cabal
+project’s <code>cabalProjectLocal</code>:</p>
+<ul>
+<li><strong>musl host</strong> — <code>package * \n executable-static: True</code>.
+comp-builder already adds <code>--ghc-option=-optl=-static</code> at
+build time; this surfaces the toggle in cabal.project so
+plan-to-nix records <code>--enable-executable-static</code> for every
+unit.  Observable build behaviour is unchanged.</li>
+<li><strong>x86_64-darwin host</strong> — <code>package * \n library-for-ghci: True</code>.
+Mirrors what comp-builder passes for <code>!ghcjs &amp;&amp; !wasm &amp;&amp; !android</code>,
+so plan-nix’s recorded UnitIds match the artefacts.</li>
+<li><strong>android host</strong> — <code>package * \n ghc-options: -optl-static -optl-ldl</code>
+(plus <code>-optl-no-pie</code> on aarch32).  Mirrors the
+<code>setupBuildFlags</code> overrides previously applied only by
+<code>lib/check.nix</code>’s test-exe re-wrap.</li>
+<li><strong>wasm GHC ≥ 9.12</strong> — <code>package * \n shared: True</code>.  Wasm’s RTS
+linker only loads <code>.so</code> files; <code>--disable-shared</code> (the cabal
+default) would force a <code>.a</code>-only install that TH-eval can’t
+load.</li>
+</ul>
+<p>These directives sit at <code>mkBefore</code> priority so a project’s own
+<code>cabalProjectLocal</code> overrides them if needed.</p>
+<p><strong>Cache impact:</strong> plan-nix hashes will change for affected
+platforms on the next CI run — a one-time rebuild wave.</p>
+<p>To opt out of a specific default, override it in your project’s
+<code>cabalProjectLocal</code>:</p>
+<pre><code class="language-nix">cabalProjectLocal = ''
+  package *
+    executable-static: False
+'';
+</code></pre>
+<p>The post-plan <code>packages.ghc.src</code> override that
+<code>modules/configuration-nix.nix</code> used to apply unconditionally is
+now opt-in via the new project-level <code>useLocalGhcLib</code> option.</p>
+<p>If your project depends on / constrains the <code>ghc</code> package (e.g.
+uses <code>ghc-lib-reinstallable</code> or pins <code>lib:ghc</code>), add
+<code>useLocalGhcLib = true</code> to your project arguments:</p>
+<pre><code class="language-nix">haskell-nix.cabalProject {
+  # ...
+  useLocalGhcLib = true;
+}
+</code></pre>
+<p>For cabal projects this injects a <code>source-repository-package</code>
+block into <code>cabalProjectLocal</code> that points at the configured GHC
+tree.  For stack projects it re-applies the previous
+<code>packages.ghc.src</code> post-plan override.</p>
+<p>Symptoms when the flag is needed but not set: the planner fails
+because it can’t satisfy a <code>ghc ==&lt;version&gt;</code> constraint against
+the boot package set, or <code>lib:ghc</code> is rejected with
+<code>allow-boot-library-installs</code> errors.</p>
+<h2 id="mar-24-2026"><a class="header" href="#mar-24-2026">Mar 24, 2026</a></h2>
+<p>GHC options set in <code>cabal.project</code> files (via <code>package</code> or
+<code>program-options</code> stanzas) are now automatically picked up from
+<code>plan.json</code> and applied during builds.</p>
+<p>Previously, <code>ghc-options</code> specified in a <code>cabal.project</code> file like:</p>
+<pre><code>package my-package
+  ghc-options: -DSOME_FLAG
+</code></pre>
+<p>were silently ignored by Haskell.nix.  Users had to duplicate them
+in a <code>modules</code> setting:</p>
+<pre><code class="language-nix">modules = [{
+  packages.my-package.ghcOptions = ["-DSOME_FLAG"];
+}];
+</code></pre>
+<p>This is no longer necessary.  The <code>configure-args</code> added to <code>plan.json</code>
+by <code>nix-tools</code> (PR #2484) are now parsed, and <code>--ghc-option</code> /
+<code>--ghcjs-option</code> entries are extracted and applied automatically.</p>
+<p>If you were already setting <code>ghcOptions</code> in <code>modules</code> to work around
+this limitation, the options will be applied twice (once from
+<code>plan.json</code>, once from <code>modules</code>).  This is harmless for most flags
+but you may want to remove the redundant <code>modules</code> entry.</p>
+<h2 id="jul-3-2025"><a class="header" href="#jul-3-2025">Jul 3, 2025</a></h2>
+<p>Some time ago the behavior of <code>shellFor</code> changed so that the arguments
+are now checked against <code>modules/shell.nix</code>.  This was done as part of a fix
+for bugs in the way <code>shellFor</code> arguments and project <code>shell</code> arguments
+interacted (both are now <code>modules</code> and the normal module merge rules apply).</p>
+<p>This means it is no longer possible to pass arbitrarily named arguments
+to <code>shellFor</code> in order to set environment variables.</p>
+<p>Instead of:</p>
+<pre><code>p.shellFor {
+  FOO = "bar";
+}
+</code></pre>
+<p>Use:</p>
+<pre><code>p.shellFor {
+  shellHook = ''
+    export FOO="bar"
+  '';
+}
+</code></pre>
+<p>or</p>
+<pre><code>(p.shellFor {}).overrideAttrs {
+   FOO = "bar";
+}
+</code></pre>
+<h2 id="jan-29-2025"><a class="header" href="#jan-29-2025">Jan 29, 2025</a></h2>
+<p>Removed GHC &lt;9.6 from CI.</p>
+<p>The latest <code>nixpkgs-unstable</code> caused problems with</p>
+<ul>
+<li>GHC 8.10.7</li>
+<li>GHC 9.6.6 mingwW64 (ucrt64 works still as does mingwW64
+with newer GHC versions)</li>
+</ul>
+<h2 id="sep-17-2024"><a class="header" href="#sep-17-2024">Sep 17, 2024</a></h2>
+<p>Cabal projects now use the more granular Unit IDs from plan.json
+to identify packages.  This allows for different versions of a
+package to be used when building <code>built-tool-depends</code> and setup
+dependencies.</p>
+<p>Overrides in the <code>modules</code> argument apply to all versions of
+the package.  However to make this work we needed to make
+each <code>packages.somepackage</code> an option (instead of using an
+<code>attrsOf</code> the submodule type).</p>
+<p>It is now an error to override a package that is not in the
+plan.  This can be a problem if different GHC versions, target
+platforms, or cabal flag settings cause the package to be
+excluded from the plan.  Adding <code>package-keys</code> can tell
+haskell.nix to include the option anyway:</p>
+<pre><code>  modules = [{
+    # Tell haskell.nix that `somepackage` may exist.
+    package-keys = ["somepackage"];
+    # Now the following will not cause an error even
+    # if `somepackage` is not in the plan
+    packages.somepackage.flags.someflag = true;
+  }];
+</code></pre>
+<p>There is a helper function you can use to add <code>package-keys</code>
+for all of the <code>builtins.attrNames</code> of <code>packages</code>:</p>
+<pre><code>  modules = [(pkgs.haskell-nix.haskellLib.addPackageKeys {
+    packages.somepackage.flags.someflag = true;
+  })];
+</code></pre>
+<p>Do not use the module’s <code>pkgs</code> arg to look <code>addPackageKeys</code> up
+though or it will result an <code>infinite recursion</code> error.</p>
+<p>Code that uses <code>options.packages</code> will also need to be updated.
+For instance the following code that uses <code>options.packages</code>
+to set <code>--Werror</code> for local packages:</p>
+<pre><code>  ({ lib, ... }: {
+    options.packages = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.submodule (
+        { config, lib, ... }:
+        lib.mkIf config.package.isLocal
+        {
+          configureFlags = [ "--ghc-option=-Werror"];
+        }
+      ));
+    };
+  })
+</code></pre>
+<p>Now needs to do it for each of the entry in <code>config.package-keys</code>
+instead of using <code>attrsOf</code>:</p>
+<pre><code>  ({ config, lib, ... }: {
+    options.packages = lib.genAttrs config.package-keys (_:
+      lib.mkOption {
+        type = lib.types.submodule (
+          { config, lib, ... }:
+          lib.mkIf config.package.isLocal
+          {
+            configureFlags = [ "--ghc-option=-Werror"];
+          }
+        );
+      });
+  })
+</code></pre>
+<h2 id="jun-5-2024"><a class="header" href="#jun-5-2024">Jun 5, 2024</a></h2>
+<p>Haskell.nix now respects the <code>pre-existing</code> packages selected
+by the cabal planner.  The selection made by the planner
+is used to set <code>nonReinstallablePkgs</code>.</p>
+<p>Instead setting <code>nonReinstallablePkgs</code> and <code>reinstallableLibGhc</code>
+haskell.nix projects should add <code>constraints</code> to the cabal project.</p>
+<p>For instance to force the use of the <code>pre-exising</code> <code>text</code>
+package add:</p>
+<pre><code>  constraints: text installed
+</code></pre>
+<p>To make sure <code>text</code> is reinstalled use:</p>
+<pre><code>  constraints: text source
+</code></pre>
+<p>The <code>pre-existing</code> <code>ghc</code> will now be used by default as
+that is what <code>cabal</code> will choose (haskell.nix used to choose
+<code>reinstallableLibGhc=true</code> by default).</p>
+<p>To allow cabal to choose reinstalling <code>ghc</code> add:</p>
+<pre><code>  allow-boot-library-installs: True
+</code></pre>
+<p>To force cabal to choose reinstalling:</p>
+<pre><code>  constraints: ghc source
+  allow-boot-library-installs: True
+</code></pre>
+<p>It may also need <code>allow-newer: ghc:Cabal</code></p>
+<h2 id="mar-27-2023"><a class="header" href="#mar-27-2023">Mar 27, 2023</a></h2>
+<p>Haskell.nix will no longer parse the <code>cabal.project</code> file to
+determine the <code>index-state</code>. This decision was made due to
+the function’s inability to handle more than one <code>index-state</code>
+or a qualified <code>index-state</code> as the first <code>index-state</code>
+field in the file.</p>
+<p>As a result, there will be some drawbacks:</p>
+<ul>
+<li>
+<p>There will no longer be a warning in the trace output
+if an index state is not found.</p>
+</li>
+<li>
+<p>Even if the <code>index-state:</code> in the <code>cabal.project</code> has not changed,
+the plan will be recomputed when hackage.nix is bumped. However, this
+is not expected to be a problem since plan recomputations are typically
+quick.</p>
+</li>
+<li>
+<p><code>project.index-state</code> cannot be used to obtain the found <code>index-state</code>.
+However, the parse function is still available if required
+(haskell-nix.haskellLib.parseIndexState).</p>
+</li>
+</ul>
+<h2 id="jul-27-2022"><a class="header" href="#jul-27-2022">Jul 27, 2022</a></h2>
+<ul>
+<li>
+<p>Removed reliance on <code>builtins.currentSystem</code>.  It was used it to provide
+<code>pkgs.evalPackages</code> via an overlay that it used to run derivations
+used in imports from derivation (IFDs).</p>
+<p>These derivations are now run on <code>buildPackages</code> by default.</p>
+<p>Passsing <code>evalPackages</code> to a project function will change where all the
+derivations used in IFDs are run for that project (including shell tools):
+evalPackages = import nixpkgs haskellNix.nixpkgsArgs;</p>
+<p>Passing <code>evalSystem</code> instead will use create a suitable <code>nixpkgs</code> using <code>pkgs.path</code>
+and <code>pkgs.overlay</code>:
+evalSystem = “x86_64-linux”;
+or
+evalSystem = builtins.currentSystem;</p>
+<p>The <code>haskellLib.cleanGit</code> function is also affected by this change.  If you are cross
+compiling and using <code>cleanGit</code> you should probably do something like:
+pkgs = import nixpkgs haskellNix.nixpkgsArgs;
+evalPackages = import nixpkgs (haskellNix.nixpkgsArgs // { system = evalSystem; });
+p = pkgs.pkgsCross.mingwW64.haskell-nix.cabalProject {
+inherit evalPackages;
+src = evalPackages.haskell-nix.haskellLib.cleanGit { src = ./.; };
+};</p>
+</li>
+</ul>
+<h2 id="feb-16-2022"><a class="header" href="#feb-16-2022">Feb 16, 2022</a></h2>
+<ul>
+<li>Removed lookupSha256 argument from project functions.
+Pass a <code>sha256map</code> instead.</li>
+<li>Added better support for <code>repository</code> in <code>cabal.project</code>.  These
+blocks should now work without the need for passing <code>extra-hackages</code> and
+<code>extra-hackage-tarballs</code>.</li>
+</ul>
+<h2 id="aug-6-2021"><a class="header" href="#aug-6-2021">Aug 6, 2021</a></h2>
+<ul>
+<li>Included dependencies of haskell.nix that were tracked in <code>nix/sources.json</code>
+as flake inputs (<code>flake.lock</code> replaces <code>nix/sources.json</code>).</li>
+<li>Uses <code>flake-compat</code> to continue to provide a compatible interface for non
+flake projects.</li>
+</ul>
+<h2 id="jul-23-2021"><a class="header" href="#jul-23-2021">Jul 23, 2021</a></h2>
+<ul>
+<li><code>source-repository-package</code> references in <code>cabal.project</code> files are now
+left as a <code>source-repository-package</code> when calculating the the <code>plan-nix</code> for
+<code>cabalProject</code> based functions.
+This makes haskell.nix match the behaviour of <code>cabal</code> better.
+Materialized files for projects that use <code>source-repository-package</code>
+references will need to be updated.</li>
+<li>Only planned components are included in a haskell.nix cabal project.
+If cabal solver does not include the component in the <code>plan.json</code> file it
+will not be present in <code>hsPkgs.pkg.components</code>.</li>
+<li>When the same package occurs more than once in a plan.json file
+the latest version is picked by haskell.nix.</li>
+</ul>
+<h2 id="apr-8-2021"><a class="header" href="#apr-8-2021">Apr 8, 2021</a></h2>
+<ul>
+<li>Project arguments are now validated with the Nix module system.
+If unexpected argments are passed to a project function this may now
+result in an error.</li>
+</ul>
+<h2 id="feb-22-2021"><a class="header" href="#feb-22-2021">Feb 22, 2021</a></h2>
+<ul>
+<li>Add <code>.dwarf</code> to build any component with DWARF dubug info on linux
+(ghc &gt;=8.10.2).</li>
+<li>Pass <code>enableDWARF</code> to <code>shellFor</code> for to get a shell where all the
+components are the <code>.dwarf</code> ones.</li>
+</ul>
+<h2 id="feb-18-2021"><a class="header" href="#feb-18-2021">Feb 18, 2021</a></h2>
+<ul>
+<li><code>ghcOptions</code> has been moved from package and is now a list of strings.
+old: packages.x.package.ghcOptions = “someGHCoption”;
+new: packages.x.ghcOptions = [“someGHCoption”];
+To specify ghcOptions for all packages:
+ghcOptions = [“someGHCoption”];
+For a single component:
+packages.x.compoents.library.ghcOptions = [“someGHCoption”];</li>
+</ul>
+<h2 id="feb-8-2021"><a class="header" href="#feb-8-2021">Feb 8, 2021</a></h2>
+<ul>
+<li>Removed older versions of haskell-language-server from custom-tools
+(0.8.0 is in hackage so we can still get that version).</li>
+</ul>
+<h2 id="jan-14-2021"><a class="header" href="#jan-14-2021">Jan 14, 2021</a></h2>
+<ul>
+<li>Added support for cross package refs (with a project).  Relative
+directory references between packages within a project should now
+work.</li>
+<li>Added <code>includeSiblings</code> to <code>cleanSourceWith</code>.  When <code>true</code> it
+prevents the <code>subDir</code> arg from causing filtering of other directories.</li>
+<li>Added <code>keepGitDir</code> to <code>cleanGit</code> to allow <code>.git</code> directory to be kept
+(useful for components that use the <code>githash</code> package).</li>
+</ul>
+<h2 id="nov-26-2020"><a class="header" href="#nov-26-2020">Nov 26, 2020</a></h2>
+<ul>
+<li>Renamed <code>otherShells</code> arg for <code>shellFor</code> to `inputsFrom</li>
+</ul>
+<h2 id="nov-25-2020"><a class="header" href="#nov-25-2020">Nov 25, 2020</a></h2>
+<ul>
+<li>The <code>shellFor</code> <code>makeConfigFiles</code> <code>ghcWithHoogle</code> and <code>ghcWithPackages</code>
+functions have been removed from <code>project.hsPkgs</code>.  Instead access
+them from <code>project</code> itself (e.g. change <code>p.hsPkgs.shellFor</code> to <code>p.shellFor</code>).</li>
+<li>The reflex-platform like <code>project.shells.ghc</code> has been removed.
+If needed, add something like <code>p // { shells.ghc = p.shellFor {} }</code>
+to <code>shell.nix</code>.</li>
+</ul>
+<h2 id="nov-24-2020"><a class="header" href="#nov-24-2020">Nov 24, 2020</a></h2>
+<ul>
+<li>Added <code>${targetPrefix}cabal</code> wrapper script for running cross
+compilers in <code>shellFor</code>.</li>
+<li><code>otherShells</code> arg added to <code>shellFor</code>.</li>
+</ul>
+<h2 id="oct-31-2020"><a class="header" href="#oct-31-2020">Oct 31, 2020</a></h2>
+<ul>
+<li>Passing <code>tools.hoogle</code> to <code>shellFor</code> with a value suitable for <code>haskel-nix.tool</code> will
+use the specified <code>hoogle</code> inside <code>shellFor</code>. This allows for materialization
+of <code>hoogle</code>.</li>
+</ul>
+<h2 id="oct-28-2020"><a class="header" href="#oct-28-2020">Oct 28, 2020</a></h2>
+<ul>
+<li>Passing <code>compiler-nix-name</code> to project functions for <code>stack.yaml</code>
+based projects now overrides the compiler used (was ignored before).</li>
+</ul>
+<h2 id="sep-8-2020"><a class="header" href="#sep-8-2020">Sep 8, 2020</a></h2>
+<ul>
+<li>Added the ability to generate coverage reports for packages and
+projects.</li>
+<li>Added the <code>doCoverage</code> module option that allows users to choose
+packages to enable coverage for.</li>
+<li>Added a <code>doCoverage</code> flag to the component builder that outputs HPC
+information when coverage is enabled.</li>
+<li>Added test for coverage.</li>
+</ul>
+<h2 id="july-21-2020"><a class="header" href="#july-21-2020">July 21, 2020</a></h2>
+<ul>
+<li>Removed <code>components.all</code>, use <code>symlinkJoin</code> on components.exes or
+<code>shellFor</code> if you need a shell.</li>
+<li>Added <code>components</code> argument to <code>shellFor</code>.</li>
+</ul>
+<h2 id="july-21-2020-1"><a class="header" href="#july-21-2020-1">July 21, 2020</a></h2>
+<ul>
+<li>Added GHC 8.8.4 and replaced 8.8.3 in tests and as the ghc
+used to build nix-tools for stack projects.</li>
+</ul>
+<h2 id="july-20-2020"><a class="header" href="#july-20-2020">July 20, 2020</a></h2>
+<ul>
+<li>Changed <code>haskell-nix.roots</code> and <code>p.roots</code> to single derivations.</li>
+</ul>
+<h2 id="july-8-2020"><a class="header" href="#july-8-2020">July 8, 2020</a></h2>
+<ul>
+<li>Removed <code>sources.nixpkgs-default</code>, use <code>sources.nixpkgs</code> instead.</li>
+<li>Removed <code>./nixpkgs</code> directory, use  <code>(import ./. {}).sources</code>
+or <code>./nix/sources.nix</code> instead.</li>
+<li>Removes V1 interface for details on how to fix old code see:
+https://github.com/ican-group/haskell.nix/issues/709</li>
+<li>Removed defaultCompilerNixName.</li>
+<li>cabalProject, cabalProject’, hackage-project and hackage-package
+now require a <code>compiler-nix-name</code> argument.</li>
+<li><code>haskell-nix.tool</code> and <code>.tools</code> now require a <code>compiler-nix-name</code> argument.
+New functions <code>p.tool</code> and <code>p.tools</code> (where p is a project) do not.
+Like <code>shellFor { tools = ... }</code> they will use the compiler nix name
+from the project (including stack projects where it is derived from
+the resolver).</li>
+<li><code>haskell-nix.alex</code> and <code>haskell-nix.happy</code> have been removed. Use
+<code>p.tool "alex" "3.2.5"</code> or <code>shellFor { tools = { alex = "3.2.5"; } }</code>.</li>
+<li><code>haskell-nix.nix-tools</code> -&gt; <code>haskell-nix.nix-tools.ghc883</code> (it includes
+the hpack exe now).</li>
+<li><code>haskell-nix.cabal-install</code> -&gt;
+<code>p.tool "cabal" "3.2.0.0"</code> or <code>shellFor { tools = { cabal = "3.2.0.0"; } }</code></li>
+<li><code>haskell-nix.haskellNixRoots</code> -&gt; <code>haskell-nix.roots ghc883</code> or <code>p.roots</code></li>
+</ul>
+<h2 id="june-25-2020"><a class="header" href="#june-25-2020">June 25, 2020</a></h2>
+<ul>
+<li>Haddock docs are now built in their own derivation when needed (not as part
+of the component build).
+They should build automatically when something (such as <code>shellFor</code>) attempts
+to accesses the <code>.doc</code> attribute of component.</li>
+</ul>
+<h2 id="december-27-2019"><a class="header" href="#december-27-2019">December 27, 2019</a></h2>
+<ul>
+<li>Fix overlays/bootstrap.nix to provide LLVM 6, not LLVM 5, to ghc-8.6.X compilers.</li>
+</ul>
+<h2 id="november-18-2019"><a class="header" href="#november-18-2019">November 18, 2019</a></h2>
+<ul>
+<li>Changed the <code>cleanSourceHaskell</code> to accept an attrset of <code>src</code> and
+(optional) <code>name</code> parameters. This allows you to keep the source
+derivation name constant, so that your builds are always
+cached. Usage of <code>cleanSourceHaskell</code> will need to be updated.</li>
+</ul>
+<h2 id="october-12-2019"><a class="header" href="#october-12-2019">October 12, 2019</a></h2>
+<ul>
+<li><a href="https://ican-group.github.io/haskell.nix/reference/library.html#shellfor"><code>shellFor</code></a> no longer sets <code>CABAL_CONFIG</code> by default.
+This avoids surprising users, but means that Cabal may select a plan which is different to your Haskell.nix package set.
+If you would like the old behaviour, use <code>shellFor { exactDeps = true; }</code>.</li>
+</ul>
+<h2 id="august-9-2019"><a class="header" href="#august-9-2019">August 9, 2019</a></h2>
+<ul>
+<li>Add the <a href="https://ican-group.github.io/haskell.nix/reference/library.html#haskelllib"><code>haskellLib.collectComponents</code></a> function.</li>
+</ul>
+<h2 id="june-21-2019"><a class="header" href="#june-21-2019">June 21, 2019</a></h2>
+<ul>
+<li>Add <code>ghcWithPackages</code> and <code>ghcWithHoogle</code> to hsPkgs (<a href="https://ican-group.github.io/haskell.nix/reference/library.html#ghcwithpackages">documentation</a>.</li>
+<li>Benchmark components can now build successfully.</li>
+<li>Reduced the closure bloat of nix-tools, and added closure size limit to CI.</li>
+<li>Added more reference documentation and set up auto-generated
+documentation for <a href="https://ican-group.github.io/haskell.nix/reference/modules.html">Module Options</a>.</li>
+<li>Miscellaneous bug fixes.</li>
+</ul>
+<h2 id="june-7-2019"><a class="header" href="#june-7-2019">June 7, 2019</a></h2>
+<ul>
+<li>Several additions to the <a href="https://ican-group.github.io/haskell.nix/">documentation</a>.
+<ul>
+<li>More information about getting nix-tools, Haskell.nix, pinning.</li>
+<li>Updates the stack-to-nix and cabal-to-nix guides.</li>
+<li>Adds a section on development environments.</li>
+<li>Adds a little information about cross compilation.</li>
+<li>Adds a (partially complete) reference section (command line manuals, library reference).</li>
+<li>Symlinks the changelog into the documentation pages.</li>
+</ul>
+</li>
+</ul>
+<h2 id="may-29-2019"><a class="header" href="#may-29-2019">May 29, 2019</a></h2>
+<ul>
+<li>Added <code>shellFor</code> function to package set.</li>
+</ul>
+<h2 id="may-28-2019"><a class="header" href="#may-28-2019">May 28, 2019</a></h2>
+<ul>
+<li>Added <code>snaphots</code> and <code>haskellPackages</code> attributes to the
+Haskell.nix top-level.</li>
+</ul>
+<h2 id="may-22-2019"><a class="header" href="#may-22-2019">May 22, 2019</a></h2>
+<ul>
+<li>Add the <code>cleanSourceHaskell</code> utility function to the Haskell.nix
+top-level.</li>
+</ul>
+<h2 id="may-21-2019"><a class="header" href="#may-21-2019">May 21, 2019</a></h2>
+<ul>
+<li>Add the <code>callCabalProjectToNix</code> function, which uses “import from
+derivation” (IFD) so that nix-tools doesn’t need to be run
+manually.</li>
+<li>The <code>hackage.nix</code> update process has changed, so that Cabal index
+state hashes are also included in the generated repo.</li>
+</ul>
+<h2 id="may-20-2019"><a class="header" href="#may-20-2019">May 20, 2019</a></h2>
+<ul>
+<li>Remove Travis CI in favour of Buildkite.</li>
+</ul>
+<h2 id="may-17-2019"><a class="header" href="#may-17-2019">May 17, 2019</a></h2>
+<ul>
+<li>Add the <code>callStackToNix</code> function, which uses “import from
+derivation” (IFD) so that <code>stack-to-nix</code> doesn’t need to be run
+manually.</li>
+</ul>
+<h2 id="mar-15-2019"><a class="header" href="#mar-15-2019">Mar 15, 2019</a></h2>
+<ul>
+<li>
+<p><code>overlays</code> was renamed to <code>extras</code> in
+<a href="https://github.com/ican-group/haskell.nix/pull/79">#79</a>
+to prevent confusion between the notion of Nix overlays.</p>
+<p>Therefore <code>plan-pkgs</code> and <code>stack-pkgs</code> as generated by <code>plan-to-nix</code> and <code>stack-to-nix</code> will
+expose <code>extras</code> instead of <code>overlay</code>. Similarly <code>mkStackPkgSet</code>, <code>mkPkgSet</code> and <code>mkCabalProjectPkgSet</code>
+take a <code>pkg-def-extras</code> instead of <code>pkg-def-overlay</code> argument.  If you are using <code>iohk-nix</code>, the
+<code>iohk-overlay</code> was parameter was renamed to <code>iohk-extras</code>.</p>
+</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="dev/hix.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="dev/hix.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-862e895d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

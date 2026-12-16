@@ -1,0 +1,623 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Cross-compiling your project - Haskell.nix</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-b82e4bac.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-dd1d8f38.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Haskell.nix</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="cross-compilation"><a class="header" href="#cross-compilation">Cross compilation</a></h1>
+<p>Cross compiling a Haskell project needs a GHC that generates code for the
+target platform, and every library dependency built for that platform.
+<a href="https://github.com/ican-group/haskell.nix">Haskell.nix</a> provides both: it builds the project with the cross
+package sets of nixpkgs.</p>
+<p>First, understand how to cross-compile a normal package from Nixpkgs.
+Matthew Bauer’s <a href="https://matthewbauer.us/blog/beginners-guide-to-cross.html">Beginners’ guide to cross compilation in Nixpkgs</a>
+is a useful resource.  For example, this builds GNU Hello for a 64-bit ARM
+Linux machine:</p>
+<pre><code>nix-build '&lt;nixpkgs&gt;' -A pkgsCross.aarch64-multiplatform.hello
+</code></pre>
+<p><a href="https://github.com/ican-group/haskell.nix">Haskell.nix</a> uses the same principle: replace the package set <code>pkgs</code>
+with a cross-compiling one such as <code>pkgs.pkgsCross.aarch64-multiplatform</code>.</p>
+<h2 id="building-a-project-for-another-platform"><a class="header" href="#building-a-project-for-another-platform">Building a project for another platform</a></h2>
+<p>Every project has a <code>projectCross</code> attribute.  <code>projectCross.&lt;system&gt;</code> is
+the same project, with the same modules and settings, built with
+<code>pkgs.pkgsCross.&lt;system&gt;</code>, where <code>&lt;system&gt;</code> is one of the names in nixpkgs’
+<code>lib.systems.examples</code>.  With the project from
+<a href="getting-started.html">Getting started</a> (<code>default.nix</code>):</p>
+<pre><code class="language-shell"># Native
+nix-build -A hsPkgs.hello.components.exes.hello
+# 64-bit ARM Linux
+nix-build -A projectCross.aarch64-multiplatform.hsPkgs.hello.components.exes.hello
+# 64-bit Windows (UCRT)
+nix-build -A projectCross.ucrt64.hsPkgs.hello.components.exes.hello
+# Static x86_64 Linux executable, linked with musl libc
+nix-build -A projectCross.musl64.hsPkgs.hello.components.exes.hello
+</code></pre>
+<p>You can also call <code>haskell-nix.project</code> from a cross package set
+directly.  This is the same as <code>projectCross.aarch64-multiplatform</code>
+above:</p>
+<pre><code class="language-nix">let
+  haskellNix = import (builtins.fetchTarball "https://github.com/ican-group/haskell.nix/archive/master.tar.gz") {};
+  pkgs = import haskellNix.sources.nixpkgs-unstable haskellNix.nixpkgsArgs;
+in pkgs.pkgsCross.aarch64-multiplatform.haskell-nix.project {
+  src = ./.;
+  compiler-nix-name = "ghc912";
+}
+</code></pre>
+<p>The cross GHC and its libraries are built (or substituted) as part of the
+first build.  Use a GHC version that haskell.nix CI builds for your target
+(see below) and the cache to avoid building GHC yourself.</p>
+<h3 id="with-flakes"><a class="header" href="#with-flakes">With flakes</a></h3>
+<p>Set the project’s <code>flake.crossPlatforms</code> to add the cross compiled
+components to the flake outputs.  Starting from the flake in
+<a href="getting-started.html#scaffolding">Getting started</a>, add it to the project:</p>
+<pre><code class="language-nix">haskellNix.projects.default = {
+  # ...
+  flake.crossPlatforms = p: [ p.musl64 p.ucrt64 ];
+};
+</code></pre>
+<p>(Without flake-parts, pass it to the project’s <code>flake</code> function instead:
+<code>project.flake { crossPlatforms = p: [ p.musl64 p.ucrt64 ]; }</code>.)</p>
+<p>Each cross compiled component is named after the target platform’s
+<code>config</code> triple:</p>
+<pre><code class="language-shell">nix build .#hello:exe:hello                            # native
+nix build .#x86_64-unknown-linux-musl:hello:exe:hello  # static linux
+nix build .#x86_64-w64-mingw32:hello:exe:hello         # windows
+</code></pre>
+<p>The same naming applies to <code>checks</code> and <code>apps</code>.</p>
+<h3 id="in-a-development-shell"><a class="header" href="#in-a-development-shell">In a development shell</a></h3>
+<p><code>shell.crossPlatforms</code> adds the cross compilers to the project’s shell,
+next to the native one.  Each comes with a <code>cabal</code> wrapper named after
+its target, for example:</p>
+<pre><code class="language-nix">shell.crossPlatforms = p: [ p.ucrt64 ];
+</code></pre>
+<pre><code class="language-shell">x86_64-w64-mingw32-cabal build all
+</code></pre>
+<h2 id="targets"><a class="header" href="#targets">Targets</a></h2>
+<p>These are the targets that haskell.nix CI builds and tests on
+<code>x86_64-linux</code>.  The exact set of GHC versions per target is in the
+<code>crossSystems</code> function of <code>ci.nix</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><code>projectCross.&lt;system&gt;</code></th><th>Platform</th></tr>
+</thead>
+<tbody>
+<tr><td><code>musl64</code>, <code>musl32</code></td><td>x86_64 and i686 Linux, musl libc, statically linked</td></tr>
+<tr><td><code>aarch64-multiplatform</code></td><td>64-bit ARM Linux (glibc)</td></tr>
+<tr><td><code>aarch64-multiplatform-musl</code></td><td>64-bit ARM Linux, musl libc, statically linked</td></tr>
+<tr><td><code>mingwW64</code>, <code>ucrt64</code></td><td>64-bit Windows (MSVCRT or UCRT C runtime)</td></tr>
+<tr><td><code>aarch64-android-prebuilt</code>, <code>armv7a-android-prebuilt</code></td><td>Android</td></tr>
+<tr><td><code>ghcjs</code></td><td>JavaScript, using GHC’s JavaScript backend</td></tr>
+<tr><td><code>wasi32</code></td><td>WebAssembly (WASI), see <a href="wasm.html">WebAssembly</a></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>pkgs.pkgsStatic</code> (static musl executables for the build machine’s CPU)
+is tested too, with <code>pkgs.pkgsStatic.haskell-nix.project</code>, on both
+<code>x86_64-linux</code> and <code>aarch64-linux</code> (where <code>aarch64-multiplatform-musl</code>
+is also built).  On <code>aarch64-darwin</code> CI builds <code>ghcjs</code> and
+<code>wasi32</code>, and for GHC 9.14 also cross compiles to <code>musl64</code> and
+<code>aarch64-multiplatform-musl</code> (running Linux code under <code>hyper-linux</code>).
+On <code>x86_64-darwin</code> it builds <code>ghcjs</code>.</p>
+<p>The stable-haskell GHC (<code>ghc914-sh</code>) uses the same <code>projectCross</code>
+interface.  It builds the target’s boot libraries (<code>base</code>,
+<code>template-haskell</code>, …) as part of the project, from a package
+repository named <code>ghc-boot-target</code> that haskell.nix adds to it with
+<code>active-repositories: :rest, ghc-boot-target:override</code>.  A project that
+sets <code>active-repositories</code> itself replaces that line, so it has to list
+the repository too, with <code>:override</code> (it stops cabal picking Hackage’s
+<code>base</code> and friends):</p>
+<pre><code>active-repositories: hackage.haskell.org, ghc-boot-target:override
+</code></pre>
+<p>Without it cabal does not see the target’s boot packages, and can pick
+Hackage’s releases of <code>base</code>, <code>ghc-internal</code>, … instead, which fail to
+build or do not match the compiler.  As with
+<code>haskell-nix-hsc2hs</code> (see <code>usePatchedHsc2hs</code>), list it only for
+<code>ghc914-sh</code> cross projects: other projects have no such repository.</p>
+<h2 id="template-haskell-and-tests"><a class="header" href="#template-haskell-and-tests">Template Haskell and tests</a></h2>
+<p>Cross compiled Template Haskell works without configuration.  The splices
+run in an interpreter built for the target, started on the build machine
+by <code>iserv-proxy</code> under an emulator: <code>qemu</code> for Linux and Android (or
+<code>hyper-linux</code> on macOS), <code>wine</code> for Windows, <code>node</code> for JavaScript.  See
+<a href="cross-template-haskell.html">Cross-compiling Template Haskell: how it works</a>
+for the details.</p>
+<p>Test suites run under the same emulators.  See
+<a href="testing.html#cross-compiled-tests">Cross-compiled tests</a>.</p>
+<h2 id="static-executables-with-musl-libc"><a class="header" href="#static-executables-with-musl-libc">Static executables with musl libc</a></h2>
+<p>With the default builder, executables built for a musl target
+(<code>projectCross.musl64</code>, <code>projectCross.musl32</code>) are statically linked:
+haskell.nix passes <code>-optl=-static</code> (and <code>-optl=-pthread</code>) to GHC when
+linking them, and its musl overlay enables the static libraries of common
+C dependencies such as <code>gmp</code>, <code>zlib</code>, <code>ncurses</code>, <code>bzip2</code> and <code>xz</code>.
+<code>pkgs.pkgsStatic</code> links everything statically with either builder.</p>
+<p>If a package links another C library, the static version of that library
+may need adding to the link:</p>
+<pre><code class="language-nix">modules = [({ pkgs, lib, ... }: lib.mkIf pkgs.stdenv.hostPlatform.isMusl {
+  packages.my-package.components.exes.my-exe.configureFlags = [
+    "--ghc-option=-optl=-L${pkgs.libsodium}/lib"
+  ];
+})];
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Licensing</p>
+<p>By default GHC implements <code>Integer</code> with GMP, which is LGPL licensed,
+and a statically linked executable includes it.  GHC’s native bignum
+backend avoids GMP; haskell.nix’s GHC derivations build with it when
+overridden with <code>enableNativeBignum = true</code> (the default for JavaScript
+and WebAssembly).  haskell.nix does not cache GHCs built that way.</p>
+</blockquote>
+<h2 id="one-app-for-every-platform"><a class="header" href="#one-app-for-every-platform">One app for every platform</a></h2>
+<p>The <a href="https://github.com/ican-group/haskell.nix/tree/master/test/confluence"><code>confluence</code> test</a> is a small game
+built from one Cabal package for Linux, macOS, Windows, Android, iOS, the
+GHC JavaScript backend and WebAssembly. Each target gets an artifact that
+runs on it, and a check that its self-test prints the same output as every
+other target. It is a worked example of the points below, and its README
+lists the size of every artifact with every compiler CI builds.</p>
+<h3 id="platform-specific-code"><a class="header" href="#platform-specific-code">Platform-specific code</a></h3>
+<p>Pick each platform’s modules and C sources with Cabal conditionals:</p>
+<pre><code class="language-cabal">  if arch(javascript)
+    hs-source-dirs: platform/js
+  elif arch(wasm32)
+    hs-source-dirs: platform/wasm
+  elif os(windows)
+    hs-source-dirs: platform/windows
+  elif flag(android)
+    hs-source-dirs: platform/android
+  elif os(osx) &amp;&amp; flag(ios)
+    hs-source-dirs: platform/ios
+  elif os(osx)
+    hs-source-dirs: platform/darwin
+  else
+    hs-source-dirs: platform/linux
+</code></pre>
+<p>The Android GHCs report the target OS as plain <code>linux</code>, so with them
+<code>os(android)</code> is false. Select Android code with a manual flag, and set it in the
+project when building for Android:</p>
+<pre><code class="language-nix">cabalProjectLocal = lib.optionalString pkgs.stdenv.hostPlatform.isAndroid ''
+  package my-app
+    flags: +android
+'';
+</code></pre>
+<h3 id="android-a-jni-library"><a class="header" href="#android-a-jni-library">Android: a JNI library</a></h3>
+<p>An Android app loads Haskell code as a shared library (<code>lib&lt;name&gt;.so</code>).
+The JNI entry points can be plain <code>foreign export ccall</code> declarations named
+<code>Java_&lt;package&gt;_&lt;class&gt;_&lt;method&gt;</code>. Cabal refuses <code>foreign-library</code> on
+Android, so link the library with GHC from the package database that holds
+the library component:</p>
+<pre><code class="language-shell">ghc -shared -threaded -flink-rts -no-hs-main \
+  -hide-all-packages -package-db &lt;db&gt; -package-id &lt;unit id&gt; \
+  -optl-Wl,-u,JNI_OnLoad -optl-Wl,-u,Java_org_example_Native_tap \
+  -optl-Wl,--version-script=exports.map -optl-Wl,-z,defs \
+  Bundle.hs -o libmy-app.so
+</code></pre>
+<p>Here <code>Bundle.hs</code> is an empty module, because GHC links only when it is
+given one. <code>-flink-rts</code> puts the RTS in the library. Nothing in the
+library refers to the JNI entry points, so name each one with <code>-u</code>;
+otherwise the linker leaves out the archive members that define them.
+The version script exports only those symbols. <code>-z defs</code> makes a missing
+symbol a link error rather than a crash when the app loads the library.
+Only the NDK’s system libraries (<code>libc</code>, <code>libm</code>, <code>libdl</code>, <code>liblog</code>,
+<code>libjnigraphics</code>, …) can be left as dynamic dependencies. Everything
+else, including <code>libffi</code> and <code>libgmp</code>, has to be linked statically.
+<code>extra-libraries: log jnigraphics</code> needs no Nix package, because the NDK
+sysroot provides those libraries.</p>
+<p>With the default builder, the component’s <code>env</code> attribute is a GHC that
+sees the component’s dependencies, and the component’s own
+<code>package.conf.d</code> adds the component itself. With <code>builderVersion = 2</code>, the
+link has to run inside the component’s slice build (appended to its
+<code>buildPhase</code>), while the composed store of its dependencies still exists.
+The test’s <code>nix/android.nix</code> does both.</p>
+<p>The self-test executables are statically linked, so they also run under
+<code>qemu</code> in CI and with <code>adb shell</code> on a device.</p>
+<h3 id="ios-a-static-library"><a class="header" href="#ios-a-static-library">iOS: a static library</a></h3>
+<p>haskell.nix has no iOS cross target. Instead, build the library with the
+native <code>aarch64-darwin</code> GHC and a Cabal flag (Cabal sees <code>os(osx)</code>). Link it
+with <code>ghc -staticlib</code> into one archive, together with static <code>libffi</code> and
+<code>libgmp</code>. Then change the platform of every object from macOS to iOS with
+<code>mac2ios</code> from
+<a href="https://github.com/zw3rk/mobile-core-tools">zw3rk/mobile-core-tools</a>.
+Xcode links the archive into the app, and Swift calls the C functions the
+library exports.</p>
+<ul>
+<li><strong>CPU:</strong> a Mac’s clang builds C code for the M1. Pass <code>-mcpu</code> for the
+oldest iPhone you support, both in the package’s <code>cc-options</code> and for
+<code>libffi</code> and <code>gmp</code>. The test targets the A12 (iPhone XS), the oldest
+iPhone iOS 18 runs on and the CPU GHC’s LLVM backend targets.</li>
+<li><strong>Address space:</strong> an RTS built with the large address space reserves
+1 TB at start-up. iOS refuses that, and the app exits with “memory
+allocation failed”. haskell.nix builds its <code>aarch64-darwin</code> GHCs without
+it. With another GHC (9.10 or later), start the RTS with <code>-xr1g</code>, for
+example in the <code>rts_opts</code> of the <code>RtsConfig</code> passed to <code>hs_init_ghc</code>.</li>
+</ul>
+<p>Before the conversion the archive still links on macOS, so a small C
+program can test the library in CI.</p>
+<h3 id="javascript-and-webassembly"><a class="header" href="#javascript-and-webassembly">JavaScript and WebAssembly</a></h3>
+<p>The <code>ghcjs</code> executable is a JavaScript file that a web page can load,
+after removing its <code>#!</code> line. Google Closure Compiler in <code>ADVANCED</code> mode
+shrinks it to about a quarter of its size, given externs for the names GHC’s
+RTS uses (see the test’s <code>nix/web.nix</code>). For WebAssembly, see
+<a href="wasm.html">WebAssembly</a>.</p>
+<h3 id="artifact-size"><a class="header" href="#artifact-size">Artifact size</a></h3>
+<p>haskell.nix does not strip what it builds. <code>llvm-strip --strip-all</code>
+strips ELF, Mach-O, PE and wasm files alike, and on macOS it keeps the
+ad-hoc code signature valid. For Android libraries, use <code>--strip-unneeded</code>,
+which keeps the dynamic symbols. A stripped executable of the test is
+about 1.3–2.5 MB gzipped on Linux, macOS and Windows.</p>
+<h2 id="fixing-build-problems"><a class="header" href="#fixing-build-problems">Fixing build problems</a></h2>
+<p>Some packages need extra configuration to cross compile: patches, flags,
+or C libraries for the target.  Add these as
+<a href="../reference/modules.html">module options</a> in the project’s <code>modules</code>, and
+make them conditional on the target platform so the native build is not
+affected:</p>
+<pre><code class="language-nix">modules = [({ pkgs, lib, ... }: lib.mkIf pkgs.stdenv.hostPlatform.isWindows {
+  packages.my-package.flags.use-pkg-config = false;
+  packages.my-package.configureFlags = [ "--ghc-option=-DWINDOWS_BUILD" ];
+})];
+</code></pre>
+<p>The project’s <code>modules</code> apply to every <code>projectCross</code> project, and the
+<code>pkgs</code> module argument is the package set of the platform being built
+for.  <code>haskellLib.isCrossHost</code> (also a module argument) is true when the
+code is built for another platform, except musl on the build machine’s
+own Linux CPU (for example <code>musl64</code> on <code>x86_64-linux</code>), which runs
+without an emulator.</p>
+<h2 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h2>
+<h3 id="diagnosing-template-haskell-failures-on-rosetta-builders"><a class="header" href="#diagnosing-template-haskell-failures-on-rosetta-builders">Diagnosing Template Haskell failures on Rosetta builders</a></h3>
+<p>The Linux cross-compilation chain is GHC → <code>iserv-wrapper</code> → <code>iserv-proxy</code>
+→ QEMU → the target interpreter. A target signal followed by a Nix timeout
+can have separate causes. Preserve the process tree and wait channels
+before terminating a stalled build. Use a wall-clock bound for reproductions.
+QEMU’s “core dumped” message alone does not prove that it wrote a core file.</p>
+<p>Investigation of <a href="https://ci.zw3rk.com/build/2014157">build 2014157</a> on
+2026-10-02 isolated this failure to x86_64 QEMU running under Rosetta in
+nix-linux-builder’s ARM64 Linux VM. The failing job was
+<code>x86_64-linux.unstable.ghc9142.aarch64-android-prebuilt.tests.th-dlls.build-profiled</code>.
+Reproductions reused the cached compiler, proxy, target interpreters, and
+package inputs:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Execution environment</th><th>Normal pass</th><th>Profiled pass</th></tr>
+</thead>
+<tbody>
+<tr><td>Native x86_64 Linux, original QEMU 11.0.1</td><td>Completed</td><td>Completed</td></tr>
+<tr><td>ARM64 VM, x86_64 QEMU 11.0.1 under Rosetta</td><td>Completed</td><td>Target SIGSEGV; QEMU remained alive</td></tr>
+<tr><td>Same VM, patched x86_64 QEMU 11.0.1 under Rosetta</td><td>Completed</td><td>Completed</td></tr>
+<tr><td>Same VM, native ARM64 QEMU 11.0.1</td><td>Completed</td><td>Completed</td></tr>
+<tr><td>Same VM, static ARM64 interpreter executed directly</td><td>Completed</td><td>Completed</td></tr>
+</tbody>
+</table>
+</div>
+<p>The patched reproduction completed compilation, installation, and fixup
+with exit code 0 within a 240-second bound. It retained the original proxy
+and shell-wrapper behavior; only QEMU changed. The native x86_64 run also
+completed installation, then failed Nix’s comparison of output contents.
+That separate reproducibility failure does not indicate a TH crash.</p>
+<p>Two host signal defects explain the crash and hang:</p>
+<ol>
+<li>Rosetta reports <code>SEGV_MAPERR</code> for writes to existing anonymous pages
+protected with <code>mprotect</code>. Native ARM64 reports <code>SEGV_ACCERR</code> for the
+same tests in the same VM. This affects resident and nonresident pages
+with read-only, read/execute, and inaccessible protections. The x86
+fault context correctly identifies a write (<code>REG_ERR=6</code>). QEMU’s
+<a href="https://github.com/qemu/qemu/blob/v11.0.1/linux-user/signal.c">signal handler</a>
+requires <code>SEGV_ACCERR</code> to recognize writes to translated code pages.
+The profiled interpreter’s core stops at the first <code>memcpy</code> store in
+<code>ocGetNames_ELF</code>, loading <code>HSbase-4.22.0.0-inplace.p_o</code>, with a
+destination that QEMU’s guest memory map lists as writable.</li>
+<li>Rosetta loses a self-sent <code>SIGSEGV</code> when that signal is blocked. QEMU
+sends the fatal signal while blocked, then calls <code>sigsuspend</code>. In the
+reproduction QEMU remained in <code>sigsuspend</code>, the proxy waited for a
+reply, and GHC waited for the proxy. Unblocking the signal before
+sending it makes the host probe terminate with status 139. Unblocking
+it after sending it does not recover the lost signal. Native ARM64
+correctly preserves and delivers it.</li>
+</ol>
+<p>The workaround applies two changes to cross-TH QEMU on x86_64 Linux:</p>
+<ul>
+<li>Accept a write reported as <code>SEGV_MAPERR</code> only when QEMU’s page metadata
+permits the guest write and <code>mincore</code> confirms that the host page exists.
+Then use QEMU’s existing code-page unprotect path. Check metadata under
+the mmap lock and allow another writer to have already unprotected the
+page. Keep these guards: real read-only pages and missing host mappings
+must remain faults.</li>
+<li>Unblock the fatal signal before sending it to QEMU itself.</li>
+</ul>
+<p>The overlay selects a user-only emulator for the required guest target.
+The patch applies to pinned QEMU 9.1.3, 9.2.4, 10.1.5, 10.2.4, and 11.0.1;
+only 11.0.1 received runtime validation. Native ARM64, Darwin hosts, and
+versions outside 9.1–11 retain their original QEMU selection. Review the
+boundary when changing pins.</p>
+<p>The guest regressions cover code changes, four concurrent writers over
+256 rounds, and real read-only and unmapped writes. Original x86_64 QEMU
+under Rosetta failed all four; patched QEMU and native ARM64 QEMU passed.
+The acceptance binary was cross-compiled on ARM64 and used a temporary
+wrapper for the cross compiler’s runtime library. The default patched
+nixpkgs QEMU package build remains an integration check.</p>
+<p>The stack-size warning is separate: Nix continues after the failed
+<code>setrlimit(RLIMIT_STACK)</code>. Matched successful nonprofiled jobs contain the
+same warning, and earlier QEMU 10.2.2 failures do not. Both architectures
+in the VM report 4096-byte pages. Android, LLVM, and QEMU 11 are not
+required for this recurring CI signature.</p>
+<p>See <a href="../../test/README.html">the regression instructions</a> for bounded guest
+and host-signal checks. A successful diagnostic probe means evidence was
+saved; inspect its results. Cached Hydra outputs do not prove execution
+on the affected physical builder. Native ARM64 QEMU is a verified way to
+avoid the Rosetta execution path while investigating or backporting.</p>
+<p>For rollout, update the CI source pin and evaluate new derivations before
+rerunning the profiled job. Retrying build 2014157’s immutable derivation
+retains the old emulator. Confirm the new emulator path in the log and
+execute the guest regressions and full profiled build on the affected
+physical builders. Increasing <code>max-silent-time</code> does not repair these faults.</p>
+<h3 id="android-arm32-startup-on-arm64-linux-builders"><a class="header" href="#android-arm32-startup-on-arm64-linux-builders">Android ARM32 startup on ARM64 Linux builders</a></h3>
+<p>Bionic requests <code>personality(PER_LINUX32)</code> before entering <code>main</code>. An ARM64
+kernel without AArch32 EL0 support rejects that execution domain with <code>EINVAL</code>,
+even when QEMU can emulate the ARM32 instructions. This produces:</p>
+<pre><code class="language-text">libc: error setting PER_LINUX32 personality: Invalid argument
+qemu: uncaught target signal 6 (Aborted) - core dumped
+</code></pre>
+<p>Running native ARM64 QEMU avoids nested emulation but does not by itself fix
+the rejected host personality call. The Android ARM32 QEMU selection therefore
+includes a personality fallback on Linux build hosts with QEMU 9.1–11. Only
+after the host rejects <code>PER_LINUX32</code> with <code>EINVAL</code>, it retries with <code>PER_LINUX</code>
+and the same upper flags. QEMU retains the full guest value per task, including
+query and previous-value results, thread inheritance, and fork isolation.
+Other host errors remain errors. Upper flags such as <code>UNAME26</code> remain backed by
+the host kernel.</p>
+<p>The personality patch is separate from the Rosetta signal patch. Native ARM64
+QEMU receives only the personality patch; x86_64 QEMU receives both. The
+personality selection is limited to Android ARM32 guests: Bionic initializes
+the virtual domain again on exec, so this does not promise general Linux
+personality persistence across exec.</p>
+<p>The <code>ghc914-sh</code> ARM32 interpreter also patches its symbol table before Cabal
+planning. Its missing-function stubs included 21 routines supplied by the NDK’s
+static <code>libc.a</code>, including the private <code>__libc_shared_globals</code> startup function.
+With duplicate definitions allowed by the toolchain, the stub could win and call
+<code>printf</code> before Bionic had initialized TLS, producing a target <code>SIGSEGV</code> even on
+native ARM64 QEMU. The patch removes those false stubs and keeps their symbol
+references, so the interpreter and GHCi use the real libc implementations. The
+API-specific shared-library export list does not describe all static definitions.
+The table also registers Bionic’s iconv routines from API28 and <code>nl_langinfo</code>
+from API26. Static Bionic’s <code>dlsym</code> cannot supply those addresses when TH loads
+the core library objects. Projects using GNU iconv instead need registrations
+for that provider’s names as well.</p>
+<p>The generic <code>haskell-nix.emulatorSystemFeatures</code> default still requires the
+native-builder marker. Its package deny-list also covers cross-compiler stalls
+without QEMU, which this patch does not fix. A project verified with the patched
+emulator can set <code>haskell-nix.emulatorSystemFeatures = []</code> in its Android ARM32
+target package set. Keep that opt-out scoped to the compiler and QEMU versions
+tested by the project. The <code>ghc914-sh</code> annotation regressions use such a scoped
+package set without changing the policy for other projects or compilers.</p>
+<p>Run <code>make test-qemu-arm32-personality SYSTEM=aarch64-linux TIMEOUT=1800</code> on
+the affected ARM64 builder, and repeat with <code>SYSTEM=x86_64-linux</code> for Rosetta.
+The test compiles with the pinned Android API 26 NDK. It checks Bionic startup
+and the personality semantics above; it does not substitute for a real
+cross-Template-Haskell build. See <a href="../../test/README.html">the regression instructions</a>
+for emulator overrides and instructions for rerunning an existing test output.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../tutorials/materialization.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../tutorials/cross-template-haskell.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../tutorials/materialization.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../tutorials/cross-template-haskell.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-862e895d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

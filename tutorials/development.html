@@ -1,0 +1,517 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Creating a development environment - Haskell.nix</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-b82e4bac.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-dd1d8f38.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Haskell.nix</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <p>Haskell.nix also provides reproducible development environments for
+your Haskell projects. These environments can contain not only GHC and
+your Haskell package dependencies, but also the required system
+libraries and build tools.</p>
+<p>Inside the development shell, you can run commands such as <code>ghc</code>,
+<code>ghci</code>, or <code>cabal new‑build</code> (<code>cabal build</code> on Cabal 3.0),
+and they will have all dependencies available.</p>
+<p>Every dependency will be cached in your Nix store. If you have set up
+Hydra CI, then your team can share pre-built dependencies.</p>
+<p>These examples assume that you have created your package set as
+described in <a href="getting-started.html">Creating Nix builds for your projects</a> and
+it exists in a file called <code>default.nix</code>.</p>
+<blockquote>
+<p><strong>Note:</strong></p>
+<p>Old-style <code>cabal build</code> builds are not supported.  Starting Cabal 3.0
+<code>cabal build</code> will work out of the box, as new style builds are the
+default.  Plain <code>stack</code> downloads and rebuilds all dependencies, even
+though they are available in the shell, unless it is told to use the
+shell’s GHC: see <a href="#using-stack-and-hls-with-a-stack-project">Using Stack and HLS with a Stack
+project</a>.</p>
+</blockquote>
+<h2 id="how-to-get-a-development-shell"><a class="header" href="#how-to-get-a-development-shell">How to get a development shell</a></h2>
+<p>If you have a Cabal or Stack project with one or more packages
+(i.e. multiple <code>.cabal</code> files, not a single package with multiple
+components), then you will need a development environment that
+contains the <em>dependencies</em> of your packages, but not the packages
+themselves. This is what the <a href="../reference/library.html#shellfor"><code>shellFor</code></a> function does.</p>
+<pre><code class="language-nix"># shell.nix
+let
+  project = import ./default.nix;
+in
+  project.shellFor {
+    # ALL of these arguments are optional.
+
+    # List of packages from the project you want to work on in
+    # the shell (default is all the projects local packages).
+    # These are the names of *your* packages -- this example project
+    # contains just one, `hello`.
+    packages = ps: with ps; [
+      hello
+    ];
+
+    # Builds a Hoogle documentation index of all dependencies,
+    # and provides a "hoogle" command to search the index.
+    withHoogle = true;
+
+    # Some common tools can be added with the `tools` argument
+    tools = {
+      cabal = "latest"; # Selects the latest version in the hackage.nix snapshot
+      hlint = "latest";
+      haskell-language-server = "latest";
+    };
+    # See overlays/tools.nix for more details
+
+    # Some you may need to get some other way.
+    buildInputs = [ (import &lt;nixpkgs&gt; {}).git ];
+
+    # Select cross compilers to include.
+    crossPlatforms = ps: with ps; [
+      # ghcjs    # Adds support for `js-unknown-ghcjs-cabal build` in the shell
+      # mingwW64 # Adds support for `x86_64-W64-mingw32-cabal build` in the shell
+    ];
+
+    # Prevents cabal from choosing alternate plans, so that
+    # *all* dependencies are provided by Nix.
+    exactDeps = true;
+  }
+</code></pre>
+<p>Calling <code>shellFor</code> evaluates a new copy of the project with the shell
+arguments added.  That is fine for a <code>shell.nix</code> like this one, which
+uses nothing else from the project.  If the same evaluation also uses
+other outputs of the project (for instance a flake that exposes its
+packages as well as a dev shell), pass the arguments as the <code>shell</code>
+argument when creating the project and use its <code>shell</code> attribute
+instead (for example <code>project.shell</code>), so the project is only evaluated
+once.</p>
+<p>See also: <a href="../reference/library.html#shellfor">Haskell.nix Library Reference: <code>shellFor</code></a></p>
+<h2 id="how-to-get-a-local-hoogle-index"><a class="header" href="#how-to-get-a-local-hoogle-index">How to get a local Hoogle index</a></h2>
+<p>If you need a local Hoogle for all the dependencies of your project create this file</p>
+<pre><code class="language-nix"># shell-hoogle.nix
+let
+  project = import ./default.nix;
+in
+  project.shellFor {
+      packages = ps: [ps.hello];
+      withHoogle = true;
+  }
+</code></pre>
+<p>and run <code>nix-shell shell-hoogle.nix --run "hoogle server --local"</code>.
+This will open a local Hoogle server at <code>http://127.0.0.1:8080</code>.</p>
+<h2 id="how-to-get-an-ad-hoc-development-shell-including-certain-packages"><a class="header" href="#how-to-get-an-ad-hoc-development-shell-including-certain-packages">How to get an ad-hoc development shell including certain packages</a></h2>
+<p>This creates a development environment with the given packages
+registered in the package database. The <code>ghcWithPackages</code> function
+operates on a Haskell.nix package set, and accepts an argument that
+selects packages from the larger package set.</p>
+<pre><code class="language-nix"># shell-package.nix
+let
+  haskellNix = import (builtins.fetchTarball "https://github.com/ican-group/haskell.nix/archive/master.tar.gz") {};
+  nixpkgs = import haskellNix.sources.nixpkgs haskellNix.nixpkgsArgs;
+  haskell = nixpkgs.haskell-nix;
+in
+  # `haskell.haskellPackages` is whichever Stackage LTS happens to be newest,
+  # so it moves under you.  Naming the snapshot keeps the shell reproducible.
+  haskell.snapshots."lts-23.28".ghcWithPackages (ps: with ps;
+    [ lens conduit conduit-extra ])
+</code></pre>
+<p>If you need a Hoogle documentation index, use <code>ghcWithHoogle</code> in place
+of <code>ghcWithPackages</code>.</p>
+<h2 id="using-stack-and-hls-with-a-stack-project"><a class="header" href="#using-stack-and-hls-with-a-stack-project">Using Stack and HLS with a Stack project</a></h2>
+<p>For a project with a <code>stack.yaml</code> (and <code>package.yaml</code> or <code>.cabal</code>
+files), use <a href="../reference/library.html#stackproject"><code>stackProject'</code></a> and
+its <code>shell</code>.  The shell’s GHC is the one the snapshot in <code>resolver:</code>
+names, and its global package database holds every dependency, built
+by Haskell.nix:</p>
+<pre><code class="language-nix"># shell.nix
+let
+  haskellNix = import (builtins.fetchTarball "https://github.com/ican-group/haskell.nix/archive/master.tar.gz") {};
+  pkgs = import haskellNix.sources.nixpkgs-unstable haskellNix.nixpkgsArgs;
+  project = pkgs.haskell-nix.stackProject' {
+    # Leave Stack's build directory out of the source, or every
+    # `stack build` changes it and the next `nix-shell` re-runs
+    # `stack-to-nix`.
+    src = pkgs.haskell-nix.haskellLib.cleanSourceWith {
+      name = "hello-stack";
+      src = ./.;
+      filter = path: type: baseNameOf path != ".stack-work";
+    };
+    # The GHC comes from the `resolver` in stack.yaml.
+    shell = {
+      tools = {
+        # Built with the project's GHC, as HLS must be.
+        haskell-language-server = "latest";
+      };
+      # Stack itself does not need to match the project's GHC, so the
+      # (cached) one from nixpkgs is fine.  `cacert` lets it download the
+      # snapshot description in a `nix-shell --pure`.
+      buildInputs = [ pkgs.stack pkgs.cacert ];
+      # Point `stack` at the configuration that uses the shell's GHC and
+      # packages (HLS gets it from hie.yaml).
+      shellHook = ''
+        export STACK_YAML=stack-nix.yaml
+      '';
+    };
+  };
+in project.shell
+</code></pre>
+<p>Stack then needs a configuration that uses that GHC instead of
+installing its own, and that does not start its own Nix shell.  Keep it
+next to <code>stack.yaml</code>, with the same <code>resolver:</code> and <code>packages:</code>:</p>
+<pre><code class="language-yaml"># stack-nix.yaml: stack.yaml for use inside the haskell.nix shell.
+resolver: lts-24.67
+packages:
+- .
+# Use the shell's GHC, whose global package database already holds
+# every dependency (built by haskell.nix), instead of installing one.
+system-ghc: true
+install-ghc: false
+# The shell already provides everything; don't let Stack start its own.
+nix:
+  enable: false
+notify-if-nix-on-path: false
+</code></pre>
+<p>The shell sets <code>STACK_YAML</code> to it, so inside the shell</p>
+<pre><code class="language-shell">nix-shell
+stack build
+stack exec hello-stack
+</code></pre>
+<p>builds only the project’s own packages: Stack finds every dependency
+(here <code>split</code> and <code>text</code>) in the global package database and neither
+downloads nor rebuilds it.  Outside the shell, <code>stack</code> keeps using
+<code>stack.yaml</code> as before.</p>
+<p><a href="https://haskell-language-server.readthedocs.io">Haskell Language Server</a>
+(HLS), started from the shell (or from an editor that picks up the
+shell’s environment, e.g. through <a href="https://direnv.net">direnv</a>), loads
+the project with its stack cradle, so it gets the same GHC, flags and
+language extensions as <code>stack build</code>.  That cradle passes
+<code>--stack-yaml</code> to Stack itself, so it does not see <code>STACK_YAML</code>: without
+a <code>hie.yaml</code> it uses <code>stack.yaml</code>, and Stack then tries to install a GHC
+or start its own Nix shell.  Name the shell’s configuration in a
+<code>hie.yaml</code> next to <code>stack.yaml</code>:</p>
+<pre><code class="language-yaml"># HLS's stack cradle passes `--stack-yaml` itself, so it does not see
+# STACK_YAML: name the shell's configuration here.
+cradle:
+  stack:
+    stackYaml: "./stack-nix.yaml"
+</code></pre>
+<p>Only commit that <code>hie.yaml</code> if everyone works on the project from the
+shell; outside it, <code>stack-nix.yaml</code> finds no suitable GHC.</p>
+<p>Some things to watch for:</p>
+<ul>
+<li>HLS must be built with exactly the project’s GHC, which is why it
+comes from <code>tools</code> (<code>haskell-language-server = "latest"</code> is built with
+the GHC from the snapshot).  Stack is an ordinary executable, so
+nixpkgs’ <code>stack</code> works with any GHC and is already in
+cache.nixos.org.  <code>tools.stack</code> also works, but builds Stack and its
+many dependencies with your GHC, and newer Hackage releases of those
+dependencies can break that build.</li>
+<li>Filter <code>.stack-work</code> out of <code>src</code> as above.  Otherwise each
+<code>stack build</code> changes the project’s source and the next shell
+re-runs <code>stack-to-nix</code>.</li>
+<li>A dependency missing from the shell (for instance after adding one to
+<code>package.yaml</code> without leaving and re-entering the shell) is
+downloaded and built by Stack as usual.  Re-enter the shell to get it
+from Haskell.nix instead.</li>
+</ul>
+<h2 id="how-to-get-packages-from-a-certain-stackage-snapshot"><a class="header" href="#how-to-get-packages-from-a-certain-stackage-snapshot">How to get packages from a certain Stackage snapshot</a></h2>
+<p>Haskell.nix knows about every released Stackage snapshot. You can use
+it to build packages from a given snapshot, without setting up a full
+project.</p>
+<pre><code class="language-nix">let
+  haskellNix = import (builtins.fetchTarball "https://github.com/ican-group/haskell.nix/archive/master.tar.gz") {};
+  nixpkgs = import haskellNix.sources.nixpkgs haskellNix.nixpkgsArgs;
+  haskell = nixpkgs.haskell-nix;
+in
+  haskell.snapshots."lts-23.28".alex.components.exes.alex
+</code></pre>
+<p>There are Haskell.nix package sets for every Stackage snaphot under
+<code>haskell.snapshots</code>.</p>
+<p>The alias <code>haskell.haskellPackages</code> corresponds to the package set for
+a recent LTS Haskell version.</p>
+<p>You can use <code>ghcWithPackages</code> on any of these package sets to quickly
+get a shell with some packages.</p>
+<blockquote>
+<p>⚠️ <strong>Warning:</strong></p>
+<p>The build will not work if your Nixpkgs does not contain the version
+of GHC specified in the snapshot. Nixpkgs only carries the
+latest version of each recent release series, so many snapshots
+can’t be built.</p>
+</blockquote>
+<h2 id="emacs-ide-support"><a class="header" href="#emacs-ide-support">Emacs IDE support</a></h2>
+<p>Once you have a development shell, then you can begin configuring
+Emacs to use it. The way I do it is:</p>
+<ol>
+<li>
+<p>Run <a href="https://github.com/target/lorri">lorri watch</a> to continuously
+build the shell environment and maintain GC roots.</p>
+</li>
+<li>
+<p>Use <a href="https://github.com/wbolster/emacs-direnv">emacs‑direnv</a> to
+push the development environment into Emacs.</p>
+</li>
+<li>
+<p>Use <a href="https://github.com/jyp/dante">Dante</a> for highlighting errors
+and auto-completion. You must customize Dante to prevent it from
+automatically using <code>nix‑shell</code> or <code>stack</code>. Trim <code>dante‑methods</code> to
+just <code>new‑build</code> and <code>bare‑ghci</code>.</p>
+<p>You can also use <a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Directory-Variables.html"><code>.dir‑locals.el</code></a>
+for this. If your project has multiple targets, set <code>dante‑target</code>
+per-directory.</p>
+</li>
+<li>
+<p>For <a href="https://github.com/haskell/haskell-mode"><code>haskell‑mode</code></a>
+interactive Haskell, set <code>haskell‑process‑type</code> to
+<code>cabal‑new‑repl</code>.</p>
+</li>
+</ol>
+<h2 id="using-nix-repl"><a class="header" href="#using-nix-repl">Using <code>nix repl</code></a></h2>
+<p>It’s sometimes useful to load <a href="https://github.com/ican-group/haskell.nix">Haskell.nix</a> in the <a href="https://nixos.org/manual/nix/unstable/command-ref/new-cli/nix3-repl.html">REPL</a> to explore
+attrsets and try examples.</p>
+<pre><code># example.nix
+{ nixpkgs ? &lt;nixpkgs&gt; }:
+rec {
+  haskell = import nixpkgs (import (builtins.fetchTarball https://github.com/ican-group/haskell.nix/archive/master.tar.gz) {}).nixpkgsArgs;
+  pkgNames = haskell.pkgs.lib.attrNames haskell.haskell-nix.snapshots."lts-13.18";
+}
+</code></pre>
+<p>Load the example file:</p>
+<pre><code>$ nix repl
+Welcome to Nix 2.10.3. Type :? for help.
+
+nix-repl&gt; :l &lt;nixpkgs&gt;
+Added 16938 variables.
+
+nix-repl&gt; :l example.nix
+Added 2 variables.
+
+nix-repl&gt; lib.take 5 pkgNames
+[ "AC-Angle" "ALUT" "ANum" "Agda" "Allure" ]
+
+nix-repl&gt; :q
+</code></pre>
+<p>Now that you have <code>nix-tools</code> and are able to import <a href="https://github.com/ican-group/haskell.nix">Haskell.nix</a>,
+you can continue to the next chapter.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../tutorials/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../tutorials/getting-started.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../tutorials/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../tutorials/getting-started.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-862e895d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

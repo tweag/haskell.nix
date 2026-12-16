@@ -1,0 +1,1848 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Module options - Haskell.nix</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-b82e4bac.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-dd1d8f38.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Haskell.nix</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <p>Haskell.nix modules options for packages and components.  These are the
+options the <code>modules</code> argument of a project sets.  For the arguments of
+the project functions themselves (<code>cabalProject'</code>, <code>stackProject'</code>,
+<code>shell</code> and <code>flake</code>) see <a href="project-options.html">Project options</a>.</p>
+<p>!!! note “Generated”
+This documentation is generated from Nix sources in the
+<a href="https://github.com/ican-group/haskell.nix/tree/master/modules"><code>modules</code></a>
+subdirectory using <code>scripts/options-doc.nix</code></p>
+<h1 id="configuration-options"><a class="header" href="#configuration-options">Configuration Options</a></h1>
+<p>The components of a package (<code>packages.&lt;name&gt;.components.sublibs.&lt;name&gt;</code>,
+<code>.exes.&lt;name&gt;</code>, <code>.foreignlibs.&lt;name&gt;</code>, <code>.tests.&lt;name&gt;</code>, <code>.benchmarks.&lt;name&gt;</code>
+and <code>.setup</code>) and <code>packages.&lt;name&gt;.allComponent</code> all take the options of
+<code>packages.&lt;name&gt;.components.library</code>, which are only listed there.</p>
+<h2 id="additional-prebuilt-depends"><a class="header" href="#additional-prebuilt-depends"><code>additional-prebuilt-depends</code></a></h2>
+<p>Per-component additional pre-built Haskell packages to make available
+as dependencies (adds their .conf files to this component’s package DB).
+Merged with the project-wide prebuilt-depends from cabal-project.nix.
+Uses a different name from <code>prebuilt-depends</code> to avoid conflicting with
+the top-level option of the same name in component-driver.nix.</p>
+<p><strong>Type</strong>: list of package</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="bootpkgs"><a class="header" href="#bootpkgs"><code>bootPkgs</code></a></h2>
+<p>Packages that, like <code>nonReinstallablePkgs</code>, come from the compiler
+(<code>rts</code>, <code>ghc-boot-th</code>, <code>ghc-bignum</code>, …); <code>hsPkgs.&lt;name&gt;</code> is <code>null</code> for
+them.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="buildjobs"><a class="header" href="#buildjobs"><code>buildJobs</code></a></h2>
+<p>Number of jobs to pass to <code>Setup build</code> as <code>-jN</code> for this component.
+<code>null</code> (the default) keeps the standard behaviour of <code>-j</code> capped at
+<code>min(NIX_BUILD_CORES, 4)</code>.  Set to <code>1</code> to build sequentially (useful
+for memory-hungry packages that OOM under parallel builds), or to any
+other positive integer to pin the parallelism.</p>
+<p>The v2 (<code>builderVersion = 2</code>) builder passes it to the component’s
+slice, whose <code>Setup build</code> gets the same <code>-jN</code>.  Each library and
+sublibrary is its own slice (except for <code>build-type: Custom</code>
+packages, which build as one slice), so to cover a whole package set
+<code>packages.&lt;name&gt;.buildJobs</code>, which applies to every component on
+both builders.</p>
+<p>Two v1 exceptions:</p>
+<ul>
+<li><code>contentAddressed</code> components always build with <code>-j1</code>, because a
+deterministic output is the point of <code>__contentAddressed</code>.  A larger
+<code>buildJobs</code> is ignored there.</li>
+<li>ghcjs components pass no <code>-j</code> at all by default.  An explicitly set
+<code>buildJobs</code> is honoured, but leaving it <code>null</code> does not introduce the
+capped default.</li>
+</ul>
+<p><strong>Type</strong>: null or (positive integer, meaning &gt;0)</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="buildable"><a class="header" href="#buildable"><code>buildable</code></a></h2>
+<p>Whether the component can be built: the <code>.cabal</code> file’s <code>buildable:</code>
+field under the plan’s flags, set by the generated package expression.
+Components that are not buildable (or not in the plan) are left out of
+<code>components</code>, <code>checks</code> and shells.  Use <code>package.buildable = false</code> to
+drop a whole package.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="compilernix-name"><a class="header" href="#compilernix-name"><code>compiler.nix-name</code></a></h2>
+<p>The compiler’s haskell.nix name (for example <code>"ghc967"</code>).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="compilerpackages"><a class="header" href="#compilerpackages"><code>compiler.packages</code></a></h2>
+<p>The packages that come with the compiler, and their versions.</p>
+<p><strong>Type</strong>: attribute set of string</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="compilerversion"><a class="header" href="#compilerversion"><code>compiler.version</code></a></h2>
+<p>The compiler’s version (for example <code>"9.6.7"</code>).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="configureallcomponents"><a class="header" href="#configureallcomponents"><code>configureAllComponents</code></a></h2>
+<p>If set all the components in the package are configured (useful for cabal-doctest).</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="configureflags"><a class="header" href="#configureflags"><code>configureFlags</code></a></h2>
+<p>Extra arguments for <code>Setup configure</code>.  Not used by <code>builderVersion = 2</code>.  Use <code>configure-options:</code> (or the
+matching <code>cabal.project</code> field) in <code>cabalProjectLocal</code> instead.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="configureoptions"><a class="header" href="#configureoptions"><code>configureOptions</code></a></h2>
+<p>Arguments that correspond to cabal.project’s
+<code>configure-options:</code> stanza.  Populated automatically from
+<code>--configure-option=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>) and can also
+be set directly via <code>modules</code>.</p>
+<p>Unlike <code>configureFlags</code> (which flows through Setup.hs configure
+in the v1 builder), <code>configureOptions</code> round-trips through
+cabal.project for v2-style builds: v2 emits a per-package
+<code>configure-options:</code> block so cabal records the value in
+the UnitId hash and downstream consumers compute matching
+UnitIds.  For <code>build-type: Simple</code> packages cabal wraps each
+entry as <code>--configure-option=X</code> and Setup.hs silently drops
+it; for <code>build-type: Configure</code> packages cabal forwards it
+to the ./configure script.  v1 ignores this option entirely.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="contentaddressed"><a class="header" href="#contentaddressed"><code>contentAddressed</code></a></h2>
+<p>Build content addressed derivation, requires Nix to have experimental feature
+<code>ca-derivations</code> enabled.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="docheck"><a class="header" href="#docheck"><code>doCheck</code></a></h2>
+<p>Whether this test suite gets a check (<code>hsPkgs.&lt;pkg&gt;.checks.&lt;name&gt;</code>),
+the derivation that runs it.  Tests with <code>doCheck = false</code> are left out
+of <code>checks</code>, <code>collectChecks</code> and the flake <code>checks</code>; the test component
+itself is still built by <code>components.tests.&lt;name&gt;</code>.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="docoverage"><a class="header" href="#docoverage"><code>doCoverage</code></a></h2>
+<p>Enable production of test coverage reports.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="docrosscheck"><a class="header" href="#docrosscheck"><code>doCrossCheck</code></a></h2>
+<p>Set to true by haskell.nix’s Windows and Linux cross overlays.  It does
+not currently decide which checks exist or whether they run:
+cross-compiled projects get a check for every test with <code>doCheck</code> set,
+and whether it can run depends on <code>testWrapper</code>.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="doexactconfig"><a class="header" href="#doexactconfig"><code>doExactConfig</code></a></h2>
+<p>Configure the component with <code>--exact-configuration</code>, so that Cabal
+takes its dependencies from the package database haskell.nix makes for
+it instead of solving them.  Shells made by <code>shellFor</code> do not use it.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="dohaddock"><a class="header" href="#dohaddock"><code>doHaddock</code></a></h2>
+<p>Enable building of the Haddock documentation from the annotated Haskell source code.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="dohoogle"><a class="header" href="#dohoogle"><code>doHoogle</code></a></h2>
+<p>Also build a hoogle index.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="dohyperlinksource"><a class="header" href="#dohyperlinksource"><code>doHyperlinkSource</code></a></h2>
+<p>Link documentation to the source code.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="doquickjump"><a class="header" href="#doquickjump"><code>doQuickjump</code></a></h2>
+<p>Generate an index for interactive documentation navigation.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="dontpatchelf"><a class="header" href="#dontpatchelf"><code>dontPatchELF</code></a></h2>
+<p>If set, the patchelf command is not used to remove unnecessary RPATH entries. Only applies to Linux.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="dontstrip"><a class="header" href="#dontstrip"><code>dontStrip</code></a></h2>
+<p>If set, libraries and executables are not stripped.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="dontupdateautotoolsgnuconfigscripts"><a class="header" href="#dontupdateautotoolsgnuconfigscripts"><code>dontUpdateAutotoolsGnuConfigScripts</code></a></h2>
+<p>If set, config.sub and config.guess will not be updated.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="enabledwarf"><a class="header" href="#enabledwarf"><code>enableDWARF</code></a></h2>
+<p>Compile the component with DWARF debug info (<code>-g</code>).
+Populated automatically from <code>--enable-debug-info</code> entries in
+plan.json’s configure-args (see
+<code>modules/install-plan/configure-args.nix</code>) so a
+<code>cabal.project</code> <code>debug-info:</code> stanza flows through without
+per-component module overrides.  When true, comp-builder
+swaps in the <code>.dwarf</code> GHC variant and passes <code>-g3</code> to ghc.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="enabledeadcodeelimination"><a class="header" href="#enabledeadcodeelimination"><code>enableDeadCodeElimination</code></a></h2>
+<p>If set, enables split sections for link-time dead-code stripping. Only applies to Linux</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="enableexecutabledynamic"><a class="header" href="#enableexecutabledynamic"><code>enableExecutableDynamic</code></a></h2>
+<p>If set, links executables against shared libraries.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="enablelibraryforghci"><a class="header" href="#enablelibraryforghci"><code>enableLibraryForGhci</code></a></h2>
+<p>Build the library’s <code>.o</code> for GHCi (<code>--enable-library-for-ghci</code>).  Has
+no effect for ghcjs, wasm and android.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="enablelibraryprofiling"><a class="header" href="#enablelibraryprofiling"><code>enableLibraryProfiling</code></a></h2>
+<p>Also build the profiling version of the library
+(<code>--enable-library-profiling</code>).  <code>.profiled</code> on a component turns this
+on.  Not used by <code>builderVersion = 2</code>.  Set <code>profiling: True</code> in <code>cabalProjectLocal</code>
+instead (see docs/dev/profiling.md).</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="enableprofiling"><a class="header" href="#enableprofiling"><code>enableProfiling</code></a></h2>
+<p>Build the component with profiling (<code>--enable-profiling</code>): profiled
+executables, and profiled libraries for its dependencies.  Not used by <code>builderVersion = 2</code>.  Set
+<code>profiling: True</code> in <code>cabalProjectLocal</code> instead.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="enableseparatedataoutput"><a class="header" href="#enableseparatedataoutput"><code>enableSeparateDataOutput</code></a></h2>
+<p>Install the component’s data files in a separate <code>data</code> output.  Off
+by default when building on darwin: rewriting the store path of an
+existing <code>data</code> output into a signed binary invalidates its signature
+(#2018).  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="enableshared"><a class="header" href="#enableshared"><code>enableShared</code></a></h2>
+<p>If set, enables building shared libraries.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="enablestatic"><a class="header" href="#enablestatic"><code>enableStatic</code></a></h2>
+<p>If set, enables building static libraries and executables.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="evalpackages"><a class="header" href="#evalpackages"><code>evalPackages</code></a></h2>
+<p>The <code>evalPackages</code> that will be used when building <code>hoogle</code> and shell tools.</p>
+<p><strong>Type</strong>: unspecified value</p>
+<p><strong>Default</strong>: <code>"pkgs.pkgsBuildBuild"</code></p>
+<h2 id="extraincludedirs"><a class="header" href="#extraincludedirs"><code>extraIncludeDirs</code></a></h2>
+<p>Per-package <code>extra-include-dirs:</code> paths.  Populated automatically
+from <code>--extra-include-dirs=X</code> entries in plan.json’s
+configure-args.  See <code>extraLibDirs</code> for the rationale.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="extralibdirs"><a class="header" href="#extralibdirs"><code>extraLibDirs</code></a></h2>
+<p>Per-package <code>extra-lib-dirs:</code> paths.  Populated automatically
+from <code>--extra-lib-dirs=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>); v2 round-trips
+these back through the slice’s cabal.project so the unit-id
+cabal computes for the slice includes the same
+<code>pkgHashExtraLibDirs</code> inputs as plan-nix.  v1 reads
+<code>configureFlags</code> directly and ignores this option.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="generateoptparseapplicativecompletions"><a class="header" href="#generateoptparseapplicativecompletions"><code>generateOptparseApplicativeCompletions</code></a></h2>
+<p>Install bash, zsh and fish completion scripts for an executable
+built with <code>optparse-applicative</code>, by running it with
+<code>--bash-completion-script</code>, <code>--zsh-completion-script</code> and
+<code>--fish-completion-script</code>, and installing them with nixpkgs’
+<code>installShellCompletion</code> (in <code>share/bash-completion/completions</code>,
+<code>share/zsh/site-functions</code> and <code>share/fish/vendor_completions.d</code>).</p>
+<p>Only applies to <code>exes</code> components.  Set it on one exe
+(<code>packages.foo.components.exes.foo.generateOptparseApplicativeCompletions = true;</code>)
+or on a package to cover all of its exes (each must then use
+optparse-applicative, or the build fails).  Do not set it for
+the whole project: that covers every exe in the plan, build tools
+such as <code>alex</code> and <code>happy</code> included.</p>
+<p>The scripts are generated in a separate derivation that links to
+the exe, so turning this on does not rebuild it.  The exe has to
+run on the build machine: a cross compiled exe is run through the
+component’s <code>testWrapper</code> (an emulator), and when there is none
+(or the host is Windows, JavaScript or WebAssembly) the exe is
+left as it is, without completions (as nixpkgs’
+<code>generateOptparseApplicativeCompletions</code> does when cross
+compiling).
+<code>haskellLib.addOptparseApplicativeCompletions</code> adds them to any
+exe component derivation directly.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="ghcpackage"><a class="header" href="#ghcpackage"><code>ghc.package</code></a></h2>
+<p>The GHC that builds the package set.</p>
+<p><strong>Type</strong>: package</p>
+<p><strong>Default</strong>: <code>"pkgs.buildPackages.haskell-nix.compiler.\${config.compiler.nix-name}"</code></p>
+<h2 id="ghcoptions"><a class="header" href="#ghcoptions"><code>ghcOptions</code></a></h2>
+<p>Extra GHC options for the component, passed to <code>Setup configure</code> as
+<code>--ghc-option</code>s.  With <code>builderVersion = 2</code> they go in the slice’s
+<code>cabal.project</code> as <code>ghc-options:</code> (so they are part of the unit id), and
+must match what the plan was made with; prefer a <code>ghc-options:</code> stanza in
+<code>cabalProjectLocal</code> there.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="hardeningdisable"><a class="header" href="#hardeningdisable"><code>hardeningDisable</code></a></h2>
+<p>nixpkgs hardening flags to turn off for the component’s derivation
+(<code>hardeningDisable</code>), for example <code>[ "fortify" ]</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="hspkgs"><a class="header" href="#hspkgs"><code>hsPkgs</code></a></h2>
+<p>The built package set: each package’s components, checks and so on,
+as a project’s <code>hsPkgs</code>.  Modules can read it (<code>config.hsPkgs</code>).</p>
+<p><strong>Type</strong>: unspecified value</p>
+<h2 id="keepconfigfiles"><a class="header" href="#keepconfigfiles"><code>keepConfigFiles</code></a></h2>
+<p>Keep component configFiles in the store in a <code>configFiles</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="keepghc"><a class="header" href="#keepghc"><code>keepGhc</code></a></h2>
+<p>Keep component wrapped ghc in the store in a <code>ghc</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="keepsource"><a class="header" href="#keepsource"><code>keepSource</code></a></h2>
+<p>Keep component source in the store in a <code>source</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="localpackages"><a class="header" href="#localpackages"><code>localPackages</code></a></h2>
+<p>Package options applied to every package with <code>package.isLocal</code> set:
+the project’s own packages and those from <code>source-repository-package</code>
+stanzas (or <code>extra-deps</code> with a git/local location for stack).  For
+example <code>localPackages = { doHaddock = false; };</code>.  It may also be a
+module function (taking <code>config</code>, <code>lib</code>, <code>pkgs</code>, … of the package),
+as long as it does not decide which options to set from the
+package’s <code>config</code>, or a list of these.</p>
+<p><strong>Type</strong>: package options (as for packages.&lt;name&gt;), or a module function returning them</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="nonreinstallablepkgs"><a class="header" href="#nonreinstallablepkgs"><code>nonReinstallablePkgs</code></a></h2>
+<p>Packages always taken from the compiler’s own package database, never
+built from source: <code>hsPkgs.&lt;name&gt;</code> is <code>null</code> for them.  A definition
+replaces the default list rather than adding to it (the last one wins),
+so set the whole list; do not derive it from
+<code>config.nonReinstallablePkgs</code>, which loops.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packages"><a class="header" href="#packages"><code>packages</code></a></h2>
+<p>The packages of the package set (see the <code>packages.&lt;name&gt;.*</code> options),
+by name, and with a plan.json-based project also by unit id.  Setting an
+option on <code>packages.&lt;name&gt;</code> sets it on every unit of that package.</p>
+<p><strong>Type</strong>: attribute set of (submodule)</p>
+<h2 id="packagesnameadditional-prebuilt-depends"><a class="header" href="#packagesnameadditional-prebuilt-depends"><code>packages.&lt;name&gt;.additional-prebuilt-depends</code></a></h2>
+<p>Per-component additional pre-built Haskell packages to make available
+as dependencies (adds their .conf files to this component’s package DB).
+Merged with the project-wide prebuilt-depends from cabal-project.nix.
+Uses a different name from <code>prebuilt-depends</code> to avoid conflicting with
+the top-level option of the same name in component-driver.nix.</p>
+<p><strong>Type</strong>: list of package</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnameallcomponent"><a class="header" href="#packagesnameallcomponent"><code>packages.&lt;name&gt;.allComponent</code></a></h2>
+<p>The merged dependencies of all other components</p>
+<p><strong>Type</strong>: submodule</p>
+<h2 id="packagesnamebuildjobs"><a class="header" href="#packagesnamebuildjobs"><code>packages.&lt;name&gt;.buildJobs</code></a></h2>
+<p>Number of jobs to pass to <code>Setup build</code> as <code>-jN</code> for this component.
+<code>null</code> (the default) keeps the standard behaviour of <code>-j</code> capped at
+<code>min(NIX_BUILD_CORES, 4)</code>.  Set to <code>1</code> to build sequentially (useful
+for memory-hungry packages that OOM under parallel builds), or to any
+other positive integer to pin the parallelism.</p>
+<p>The v2 (<code>builderVersion = 2</code>) builder passes it to the component’s
+slice, whose <code>Setup build</code> gets the same <code>-jN</code>.  Each library and
+sublibrary is its own slice (except for <code>build-type: Custom</code>
+packages, which build as one slice), so to cover a whole package set
+<code>packages.&lt;name&gt;.buildJobs</code>, which applies to every component on
+both builders.</p>
+<p>Two v1 exceptions:</p>
+<ul>
+<li><code>contentAddressed</code> components always build with <code>-j1</code>, because a
+deterministic output is the point of <code>__contentAddressed</code>.  A larger
+<code>buildJobs</code> is ignored there.</li>
+<li>ghcjs components pass no <code>-j</code> at all by default.  An explicitly set
+<code>buildJobs</code> is honoured, but leaving it <code>null</code> does not introduce the
+capped default.</li>
+</ul>
+<p><strong>Type</strong>: null or (positive integer, meaning &gt;0)</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamebuildable"><a class="header" href="#packagesnamebuildable"><code>packages.&lt;name&gt;.buildable</code></a></h2>
+<p>Whether the component can be built: the <code>.cabal</code> file’s <code>buildable:</code>
+field under the plan’s flags, set by the generated package expression.
+Components that are not buildable (or not in the plan) are left out of
+<code>components</code>, <code>checks</code> and shells.  Use <code>package.buildable = false</code> to
+drop a whole package.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecabal-generator"><a class="header" href="#packagesnamecabal-generator"><code>packages.&lt;name&gt;.cabal-generator</code></a></h2>
+<p><code>"hpack"</code> when the package’s <code>.cabal</code> file is generated from its
+<code>package.yaml</code>: the builders run hpack on the source first.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentsbenchmarks"><a class="header" href="#packagesnamecomponentsbenchmarks"><code>packages.&lt;name&gt;.components.benchmarks</code></a></h2>
+<p>The package’s benchmarks, by name.</p>
+<p><strong>Type</strong>: attribute set of (submodule)</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="packagesnamecomponentsexes"><a class="header" href="#packagesnamecomponentsexes"><code>packages.&lt;name&gt;.components.exes</code></a></h2>
+<p>The package’s executables, by name.</p>
+<p><strong>Type</strong>: attribute set of (submodule)</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="packagesnamecomponentsforeignlibs"><a class="header" href="#packagesnamecomponentsforeignlibs"><code>packages.&lt;name&gt;.components.foreignlibs</code></a></h2>
+<p>The package’s foreign libraries, by name.</p>
+<p><strong>Type</strong>: attribute set of (submodule)</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="packagesnamecomponentslibrary"><a class="header" href="#packagesnamecomponentslibrary"><code>packages.&lt;name&gt;.components.library</code></a></h2>
+<p>The package’s library, or <code>null</code> if it has none.</p>
+<p><strong>Type</strong>: null or (submodule)</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibraryadditional-prebuilt-depends"><a class="header" href="#packagesnamecomponentslibraryadditional-prebuilt-depends"><code>packages.&lt;name&gt;.components.library.additional-prebuilt-depends</code></a></h2>
+<p>Per-component additional pre-built Haskell packages to make available
+as dependencies (adds their .conf files to this component’s package DB).
+Merged with the project-wide prebuilt-depends from cabal-project.nix.
+Uses a different name from <code>prebuilt-depends</code> to avoid conflicting with
+the top-level option of the same name in component-driver.nix.</p>
+<p><strong>Type</strong>: list of package</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryasmsources"><a class="header" href="#packagesnamecomponentslibraryasmsources"><code>packages.&lt;name&gt;.components.library.asmSources</code></a></h2>
+<p>The component’s <code>asm-sources</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarybuild-tools"><a class="header" href="#packagesnamecomponentslibrarybuild-tools"><code>packages.&lt;name&gt;.components.library.build-tools</code></a></h2>
+<p>Executables the component needs at build time (<code>build-tool-depends</code>
+and <code>build-tools</code>), as derivations.</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarybuildjobs"><a class="header" href="#packagesnamecomponentslibrarybuildjobs"><code>packages.&lt;name&gt;.components.library.buildJobs</code></a></h2>
+<p>Number of jobs to pass to <code>Setup build</code> as <code>-jN</code> for this component.
+<code>null</code> (the default) keeps the standard behaviour of <code>-j</code> capped at
+<code>min(NIX_BUILD_CORES, 4)</code>.  Set to <code>1</code> to build sequentially (useful
+for memory-hungry packages that OOM under parallel builds), or to any
+other positive integer to pin the parallelism.</p>
+<p>The v2 (<code>builderVersion = 2</code>) builder passes it to the component’s
+slice, whose <code>Setup build</code> gets the same <code>-jN</code>.  Each library and
+sublibrary is its own slice (except for <code>build-type: Custom</code>
+packages, which build as one slice), so to cover a whole package set
+<code>packages.&lt;name&gt;.buildJobs</code>, which applies to every component on
+both builders.</p>
+<p>Two v1 exceptions:</p>
+<ul>
+<li><code>contentAddressed</code> components always build with <code>-j1</code>, because a
+deterministic output is the point of <code>__contentAddressed</code>.  A larger
+<code>buildJobs</code> is ignored there.</li>
+<li>ghcjs components pass no <code>-j</code> at all by default.  An explicitly set
+<code>buildJobs</code> is honoured, but leaving it <code>null</code> does not introduce the
+capped default.</li>
+</ul>
+<p><strong>Type</strong>: null or (positive integer, meaning &gt;0)</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarybuildable"><a class="header" href="#packagesnamecomponentslibrarybuildable"><code>packages.&lt;name&gt;.components.library.buildable</code></a></h2>
+<p>Whether the component can be built: the <code>.cabal</code> file’s <code>buildable:</code>
+field under the plan’s flags, set by the generated package expression.
+Components that are not buildable (or not in the plan) are left out of
+<code>components</code>, <code>checks</code> and shells.  Use <code>package.buildable = false</code> to
+drop a whole package.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibrarycsources"><a class="header" href="#packagesnamecomponentslibrarycsources"><code>packages.&lt;name&gt;.components.library.cSources</code></a></h2>
+<p>The component’s <code>c-sources</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarycmmsources"><a class="header" href="#packagesnamecomponentslibrarycmmsources"><code>packages.&lt;name&gt;.components.library.cmmSources</code></a></h2>
+<p>The component’s <code>cmm-sources</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryconfigureallcomponents"><a class="header" href="#packagesnamecomponentslibraryconfigureallcomponents"><code>packages.&lt;name&gt;.components.library.configureAllComponents</code></a></h2>
+<p>If set all the components in the package are configured (useful for cabal-doctest).</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibraryconfigureflags"><a class="header" href="#packagesnamecomponentslibraryconfigureflags"><code>packages.&lt;name&gt;.components.library.configureFlags</code></a></h2>
+<p>Extra arguments for <code>Setup configure</code>.  Not used by <code>builderVersion = 2</code>.  Use <code>configure-options:</code> (or the
+matching <code>cabal.project</code> field) in <code>cabalProjectLocal</code> instead.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryconfigureoptions"><a class="header" href="#packagesnamecomponentslibraryconfigureoptions"><code>packages.&lt;name&gt;.components.library.configureOptions</code></a></h2>
+<p>Arguments that correspond to cabal.project’s
+<code>configure-options:</code> stanza.  Populated automatically from
+<code>--configure-option=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>) and can also
+be set directly via <code>modules</code>.</p>
+<p>Unlike <code>configureFlags</code> (which flows through Setup.hs configure
+in the v1 builder), <code>configureOptions</code> round-trips through
+cabal.project for v2-style builds: v2 emits a per-package
+<code>configure-options:</code> block so cabal records the value in
+the UnitId hash and downstream consumers compute matching
+UnitIds.  For <code>build-type: Simple</code> packages cabal wraps each
+entry as <code>--configure-option=X</code> and Setup.hs silently drops
+it; for <code>build-type: Configure</code> packages cabal forwards it
+to the ./configure script.  v1 ignores this option entirely.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarycontentaddressed"><a class="header" href="#packagesnamecomponentslibrarycontentaddressed"><code>packages.&lt;name&gt;.components.library.contentAddressed</code></a></h2>
+<p>Build content addressed derivation, requires Nix to have experimental feature
+<code>ca-derivations</code> enabled.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibrarycxxsources"><a class="header" href="#packagesnamecomponentslibrarycxxsources"><code>packages.&lt;name&gt;.components.library.cxxSources</code></a></h2>
+<p>The component’s <code>cxx-sources</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarydepends"><a class="header" href="#packagesnamecomponentslibrarydepends"><code>packages.&lt;name&gt;.components.library.depends</code></a></h2>
+<p>The Haskell libraries the component depends on (<code>build-depends</code>), from
+the generated package expression.</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarydocheck"><a class="header" href="#packagesnamecomponentslibrarydocheck"><code>packages.&lt;name&gt;.components.library.doCheck</code></a></h2>
+<p>Whether this test suite gets a check (<code>hsPkgs.&lt;pkg&gt;.checks.&lt;name&gt;</code>),
+the derivation that runs it.  Tests with <code>doCheck = false</code> are left out
+of <code>checks</code>, <code>collectChecks</code> and the flake <code>checks</code>; the test component
+itself is still built by <code>components.tests.&lt;name&gt;</code>.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibrarydocoverage"><a class="header" href="#packagesnamecomponentslibrarydocoverage"><code>packages.&lt;name&gt;.components.library.doCoverage</code></a></h2>
+<p>Enable production of test coverage reports.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibrarydocrosscheck"><a class="header" href="#packagesnamecomponentslibrarydocrosscheck"><code>packages.&lt;name&gt;.components.library.doCrossCheck</code></a></h2>
+<p>Set to true by haskell.nix’s Windows and Linux cross overlays.  It does
+not currently decide which checks exist or whether they run:
+cross-compiled projects get a check for every test with <code>doCheck</code> set,
+and whether it can run depends on <code>testWrapper</code>.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibrarydoexactconfig"><a class="header" href="#packagesnamecomponentslibrarydoexactconfig"><code>packages.&lt;name&gt;.components.library.doExactConfig</code></a></h2>
+<p>Configure the component with <code>--exact-configuration</code>, so that Cabal
+takes its dependencies from the package database haskell.nix makes for
+it instead of solving them.  Shells made by <code>shellFor</code> do not use it.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibrarydohaddock"><a class="header" href="#packagesnamecomponentslibrarydohaddock"><code>packages.&lt;name&gt;.components.library.doHaddock</code></a></h2>
+<p>Enable building of the Haddock documentation from the annotated Haskell source code.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibrarydohoogle"><a class="header" href="#packagesnamecomponentslibrarydohoogle"><code>packages.&lt;name&gt;.components.library.doHoogle</code></a></h2>
+<p>Also build a hoogle index.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibrarydohyperlinksource"><a class="header" href="#packagesnamecomponentslibrarydohyperlinksource"><code>packages.&lt;name&gt;.components.library.doHyperlinkSource</code></a></h2>
+<p>Link documentation to the source code.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibrarydoquickjump"><a class="header" href="#packagesnamecomponentslibrarydoquickjump"><code>packages.&lt;name&gt;.components.library.doQuickjump</code></a></h2>
+<p>Generate an index for interactive documentation navigation.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibrarydontpatchelf"><a class="header" href="#packagesnamecomponentslibrarydontpatchelf"><code>packages.&lt;name&gt;.components.library.dontPatchELF</code></a></h2>
+<p>If set, the patchelf command is not used to remove unnecessary RPATH entries. Only applies to Linux.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibrarydontstrip"><a class="header" href="#packagesnamecomponentslibrarydontstrip"><code>packages.&lt;name&gt;.components.library.dontStrip</code></a></h2>
+<p>If set, libraries and executables are not stripped.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibrarydontupdateautotoolsgnuconfigscripts"><a class="header" href="#packagesnamecomponentslibrarydontupdateautotoolsgnuconfigscripts"><code>packages.&lt;name&gt;.components.library.dontUpdateAutotoolsGnuConfigScripts</code></a></h2>
+<p>If set, config.sub and config.guess will not be updated.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibraryenabledwarf"><a class="header" href="#packagesnamecomponentslibraryenabledwarf"><code>packages.&lt;name&gt;.components.library.enableDWARF</code></a></h2>
+<p>Compile the component with DWARF debug info (<code>-g</code>).
+Populated automatically from <code>--enable-debug-info</code> entries in
+plan.json’s configure-args (see
+<code>modules/install-plan/configure-args.nix</code>) so a
+<code>cabal.project</code> <code>debug-info:</code> stanza flows through without
+per-component module overrides.  When true, comp-builder
+swaps in the <code>.dwarf</code> GHC variant and passes <code>-g3</code> to ghc.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibraryenabledeadcodeelimination"><a class="header" href="#packagesnamecomponentslibraryenabledeadcodeelimination"><code>packages.&lt;name&gt;.components.library.enableDeadCodeElimination</code></a></h2>
+<p>If set, enables split sections for link-time dead-code stripping. Only applies to Linux</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibraryenableexecutabledynamic"><a class="header" href="#packagesnamecomponentslibraryenableexecutabledynamic"><code>packages.&lt;name&gt;.components.library.enableExecutableDynamic</code></a></h2>
+<p>If set, links executables against shared libraries.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibraryenablelibraryforghci"><a class="header" href="#packagesnamecomponentslibraryenablelibraryforghci"><code>packages.&lt;name&gt;.components.library.enableLibraryForGhci</code></a></h2>
+<p>Build the library’s <code>.o</code> for GHCi (<code>--enable-library-for-ghci</code>).  Has
+no effect for ghcjs, wasm and android.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibraryenablelibraryprofiling"><a class="header" href="#packagesnamecomponentslibraryenablelibraryprofiling"><code>packages.&lt;name&gt;.components.library.enableLibraryProfiling</code></a></h2>
+<p>Also build the profiling version of the library
+(<code>--enable-library-profiling</code>).  <code>.profiled</code> on a component turns this
+on.  Not used by <code>builderVersion = 2</code>.  Set <code>profiling: True</code> in <code>cabalProjectLocal</code>
+instead (see docs/dev/profiling.md).</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibraryenableprofiling"><a class="header" href="#packagesnamecomponentslibraryenableprofiling"><code>packages.&lt;name&gt;.components.library.enableProfiling</code></a></h2>
+<p>Build the component with profiling (<code>--enable-profiling</code>): profiled
+executables, and profiled libraries for its dependencies.  Not used by <code>builderVersion = 2</code>.  Set
+<code>profiling: True</code> in <code>cabalProjectLocal</code> instead.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibraryenableseparatedataoutput"><a class="header" href="#packagesnamecomponentslibraryenableseparatedataoutput"><code>packages.&lt;name&gt;.components.library.enableSeparateDataOutput</code></a></h2>
+<p>Install the component’s data files in a separate <code>data</code> output.  Off
+by default when building on darwin: rewriting the store path of an
+existing <code>data</code> output into a signed binary invalidates its signature
+(#2018).  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibraryenableshared"><a class="header" href="#packagesnamecomponentslibraryenableshared"><code>packages.&lt;name&gt;.components.library.enableShared</code></a></h2>
+<p>If set, enables building shared libraries.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibraryenablestatic"><a class="header" href="#packagesnamecomponentslibraryenablestatic"><code>packages.&lt;name&gt;.components.library.enableStatic</code></a></h2>
+<p>If set, enables building static libraries and executables.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamecomponentslibraryextraincludedirs"><a class="header" href="#packagesnamecomponentslibraryextraincludedirs"><code>packages.&lt;name&gt;.components.library.extraIncludeDirs</code></a></h2>
+<p>Per-package <code>extra-include-dirs:</code> paths.  Populated automatically
+from <code>--extra-include-dirs=X</code> entries in plan.json’s
+configure-args.  See <code>extraLibDirs</code> for the rationale.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryextralibdirs"><a class="header" href="#packagesnamecomponentslibraryextralibdirs"><code>packages.&lt;name&gt;.components.library.extraLibDirs</code></a></h2>
+<p>Per-package <code>extra-lib-dirs:</code> paths.  Populated automatically
+from <code>--extra-lib-dirs=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>); v2 round-trips
+these back through the slice’s cabal.project so the unit-id
+cabal computes for the slice includes the same
+<code>pkgHashExtraLibDirs</code> inputs as plan-nix.  v1 reads
+<code>configureFlags</code> directly and ignores this option.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryextrasrcfiles"><a class="header" href="#packagesnamecomponentslibraryextrasrcfiles"><code>packages.&lt;name&gt;.components.library.extraSrcFiles</code></a></h2>
+<p>The component’s extra source files.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryframeworks"><a class="header" href="#packagesnamecomponentslibraryframeworks"><code>packages.&lt;name&gt;.components.library.frameworks</code></a></h2>
+<p>macOS frameworks the component uses (<code>frameworks:</code>), as packages.</p>
+<p><strong>Type</strong>: list of (null or package)</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarygenerateoptparseapplicativecompletions"><a class="header" href="#packagesnamecomponentslibrarygenerateoptparseapplicativecompletions"><code>packages.&lt;name&gt;.components.library.generateOptparseApplicativeCompletions</code></a></h2>
+<p>Install bash, zsh and fish completion scripts for an executable
+built with <code>optparse-applicative</code>, by running it with
+<code>--bash-completion-script</code>, <code>--zsh-completion-script</code> and
+<code>--fish-completion-script</code>, and installing them with nixpkgs’
+<code>installShellCompletion</code> (in <code>share/bash-completion/completions</code>,
+<code>share/zsh/site-functions</code> and <code>share/fish/vendor_completions.d</code>).</p>
+<p>Only applies to <code>exes</code> components.  Set it on one exe
+(<code>packages.foo.components.exes.foo.generateOptparseApplicativeCompletions = true;</code>)
+or on a package to cover all of its exes (each must then use
+optparse-applicative, or the build fails).  Do not set it for
+the whole project: that covers every exe in the plan, build tools
+such as <code>alex</code> and <code>happy</code> included.</p>
+<p>The scripts are generated in a separate derivation that links to
+the exe, so turning this on does not rebuild it.  The exe has to
+run on the build machine: a cross compiled exe is run through the
+component’s <code>testWrapper</code> (an emulator), and when there is none
+(or the host is Windows, JavaScript or WebAssembly) the exe is
+left as it is, without completions (as nixpkgs’
+<code>generateOptparseApplicativeCompletions</code> does when cross
+compiling).
+<code>haskellLib.addOptparseApplicativeCompletions</code> adds them to any
+exe component derivation directly.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibraryghcoptions"><a class="header" href="#packagesnamecomponentslibraryghcoptions"><code>packages.&lt;name&gt;.components.library.ghcOptions</code></a></h2>
+<p>Extra GHC options for the component, passed to <code>Setup configure</code> as
+<code>--ghc-option</code>s.  With <code>builderVersion = 2</code> they go in the slice’s
+<code>cabal.project</code> as <code>ghc-options:</code> (so they are part of the unit id), and
+must match what the plan was made with; prefer a <code>ghc-options:</code> stanza in
+<code>cabalProjectLocal</code> there.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryhardeningdisable"><a class="header" href="#packagesnamecomponentslibraryhardeningdisable"><code>packages.&lt;name&gt;.components.library.hardeningDisable</code></a></h2>
+<p>nixpkgs hardening flags to turn off for the component’s derivation
+(<code>hardeningDisable</code>), for example <code>[ "fortify" ]</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryhssourcedirs"><a class="header" href="#packagesnamecomponentslibraryhssourcedirs"><code>packages.&lt;name&gt;.components.library.hsSourceDirs</code></a></h2>
+<p>The component’s <code>hs-source-dirs</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>:</p>
+<pre><code class="language-nix">[
+  "."
+]
+</code></pre>
+<h2 id="packagesnamecomponentslibraryincludedirs"><a class="header" href="#packagesnamecomponentslibraryincludedirs"><code>packages.&lt;name&gt;.components.library.includeDirs</code></a></h2>
+<p>The component’s <code>include-dirs</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryincludes"><a class="header" href="#packagesnamecomponentslibraryincludes"><code>packages.&lt;name&gt;.components.library.includes</code></a></h2>
+<p>The component’s <code>includes</code> (header files).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryjssources"><a class="header" href="#packagesnamecomponentslibraryjssources"><code>packages.&lt;name&gt;.components.library.jsSources</code></a></h2>
+<p>The component’s <code>js-sources</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarykeepconfigfiles"><a class="header" href="#packagesnamecomponentslibrarykeepconfigfiles"><code>packages.&lt;name&gt;.components.library.keepConfigFiles</code></a></h2>
+<p>Keep component configFiles in the store in a <code>configFiles</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibrarykeepghc"><a class="header" href="#packagesnamecomponentslibrarykeepghc"><code>packages.&lt;name&gt;.components.library.keepGhc</code></a></h2>
+<p>Keep component wrapped ghc in the store in a <code>ghc</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibrarykeepsource"><a class="header" href="#packagesnamecomponentslibrarykeepsource"><code>packages.&lt;name&gt;.components.library.keepSource</code></a></h2>
+<p>Keep component source in the store in a <code>source</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibrarylibs"><a class="header" href="#packagesnamecomponentslibrarylibs"><code>packages.&lt;name&gt;.components.library.libs</code></a></h2>
+<p>System libraries the component links against (<code>extra-libraries</code>,
+mapped to nixpkgs packages).</p>
+<p><strong>Type</strong>: list of (null or package or list of package)</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarymainpath"><a class="header" href="#packagesnamecomponentslibrarymainpath"><code>packages.&lt;name&gt;.components.library.mainPath</code></a></h2>
+<p>The component’s <code>main-is</code>.  Used to work out the component’s source
+files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarypkgconfig"><a class="header" href="#packagesnamecomponentslibrarypkgconfig"><code>packages.&lt;name&gt;.components.library.pkgconfig</code></a></h2>
+<p>The packages providing the component’s <code>pkgconfig-depends</code> (one list
+of alternatives per dependency).</p>
+<p><strong>Type</strong>: list of list of package</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryplanned"><a class="header" href="#packagesnamecomponentslibraryplanned"><code>packages.&lt;name&gt;.components.library.planned</code></a></h2>
+<p>Set to true by <code>plan-to-nix</code> for any component that was included in the <code>plan.json</code> file.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibraryplatforms"><a class="header" href="#packagesnamecomponentslibraryplatforms"><code>packages.&lt;name&gt;.components.library.platforms</code></a></h2>
+<p>The platforms the component can be built for, or <code>null</code> for all of
+them: the component derivation’s <code>meta.platforms</code>.</p>
+<p><strong>Type</strong>: null or (list of unspecified value)</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibraryplugins"><a class="header" href="#packagesnamecomponentslibraryplugins"><code>packages.&lt;name&gt;.components.library.plugins</code></a></h2>
+<p>GHC plugins for the component, loaded through the <code>GHC_PLUGINS</code>
+environment variable of the component’s ghc wrapper (for its shell, not
+its build).  Each has the plugin’s <code>library</code> component, the <code>moduleName</code>
+of the plugin and its <code>args</code>.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of (submodule)</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarypluginsargs"><a class="header" href="#packagesnamecomponentslibrarypluginsargs"><code>packages.&lt;name&gt;.components.library.plugins.*.args</code></a></h2>
+<p>Arguments passed to the plugin.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarypluginslibrary"><a class="header" href="#packagesnamecomponentslibrarypluginslibrary"><code>packages.&lt;name&gt;.components.library.plugins.*.library</code></a></h2>
+<p>The library component (from <code>hsPkgs</code>) that provides the plugin.</p>
+<p><strong>Type</strong>: unspecified value</p>
+<h2 id="packagesnamecomponentslibrarypluginsmodulename"><a class="header" href="#packagesnamecomponentslibrarypluginsmodulename"><code>packages.&lt;name&gt;.components.library.plugins.*.moduleName</code></a></h2>
+<p>The module that exports the plugin.</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamecomponentslibrarypostbuild"><a class="header" href="#packagesnamecomponentslibrarypostbuild"><code>packages.&lt;name&gt;.components.library.postBuild</code></a></h2>
+<p>Shell code for the <code>postBuild</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypostcheck"><a class="header" href="#packagesnamecomponentslibrarypostcheck"><code>packages.&lt;name&gt;.components.library.postCheck</code></a></h2>
+<p>Shell code run by a test’s check after the test executable has succeeded.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypostconfigure"><a class="header" href="#packagesnamecomponentslibrarypostconfigure"><code>packages.&lt;name&gt;.components.library.postConfigure</code></a></h2>
+<p>Shell code for the <code>postConfigure</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibraryposthaddock"><a class="header" href="#packagesnamecomponentslibraryposthaddock"><code>packages.&lt;name&gt;.components.library.postHaddock</code></a></h2>
+<p>Shell code for the <code>postHaddock</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).  It runs in the derivation that
+builds the component’s documentation.
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypostinstall"><a class="header" href="#packagesnamecomponentslibrarypostinstall"><code>packages.&lt;name&gt;.components.library.postInstall</code></a></h2>
+<p>Shell code for the <code>postInstall</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypostpatch"><a class="header" href="#packagesnamecomponentslibrarypostpatch"><code>packages.&lt;name&gt;.components.library.postPatch</code></a></h2>
+<p>Shell code for the <code>postPatch</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+With <code>builderVersion = 2</code> it runs around the package’s <code>patches</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypostunpack"><a class="header" href="#packagesnamecomponentslibrarypostunpack"><code>packages.&lt;name&gt;.components.library.postUnpack</code></a></h2>
+<p>Shell code for the <code>postUnpack</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypre-existing"><a class="header" href="#packagesnamecomponentslibrarypre-existing"><code>packages.&lt;name&gt;.components.library.pre-existing</code></a></h2>
+<p>Dependencies that come with the compiler (<code>pre-existing</code> units in
+<code>plan.json</code>) rather than from <code>hsPkgs</code>, by name.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryprebuild"><a class="header" href="#packagesnamecomponentslibraryprebuild"><code>packages.&lt;name&gt;.components.library.preBuild</code></a></h2>
+<p>Shell code for the <code>preBuild</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibraryprecheck"><a class="header" href="#packagesnamecomponentslibraryprecheck"><code>packages.&lt;name&gt;.components.library.preCheck</code></a></h2>
+<p>Shell code run by a test’s check before the test executable.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypreconfigure"><a class="header" href="#packagesnamecomponentslibrarypreconfigure"><code>packages.&lt;name&gt;.components.library.preConfigure</code></a></h2>
+<p>Shell code for the <code>preConfigure</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibraryprehaddock"><a class="header" href="#packagesnamecomponentslibraryprehaddock"><code>packages.&lt;name&gt;.components.library.preHaddock</code></a></h2>
+<p>Shell code for the <code>preHaddock</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).  It runs in the derivation that
+builds the component’s documentation.
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypreinstall"><a class="header" href="#packagesnamecomponentslibrarypreinstall"><code>packages.&lt;name&gt;.components.library.preInstall</code></a></h2>
+<p>Shell code for the <code>preInstall</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibraryprepatch"><a class="header" href="#packagesnamecomponentslibraryprepatch"><code>packages.&lt;name&gt;.components.library.prePatch</code></a></h2>
+<p>Shell code for the <code>prePatch</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+With <code>builderVersion = 2</code> it runs around the package’s <code>patches</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibrarypreunpack"><a class="header" href="#packagesnamecomponentslibrarypreunpack"><code>packages.&lt;name&gt;.components.library.preUnpack</code></a></h2>
+<p>Shell code for the <code>preUnpack</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or strings concatenated with “\n”</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamecomponentslibraryprofilingdetail"><a class="header" href="#packagesnamecomponentslibraryprofilingdetail"><code>packages.&lt;name&gt;.components.library.profilingDetail</code></a></h2>
+<p>The <code>--profiling-detail</code> used when profiling is on (for example
+<code>"default"</code>, <code>"all-functions"</code>, <code>"toplevel-functions"</code>).  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>"default"</code></p>
+<h2 id="packagesnamecomponentslibraryprogramoptions"><a class="header" href="#packagesnamecomponentslibraryprogramoptions"><code>packages.&lt;name&gt;.components.library.programOptions</code></a></h2>
+<p>Per-program option arguments that correspond to cabal.project’s
+<code>&lt;prog&gt;-options:</code> stanzas (e.g. <code>c2hs-options:</code>,
+<code>hsc2hs-options:</code>).  Populated automatically from
+<code>--&lt;prog&gt;-option=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>) and can also
+be set directly via <code>modules</code>.</p>
+<p>v2 emits each (prog, options) pair as a <code>package &lt;pkg&gt;</code> block
+with a <code>&lt;prog&gt;-options:</code> line so cabal-install threads the
+values through to the program’s ProgramDb at build time —
+<code>configure-options:</code> would be silently dropped here because
+it only applies to <code>build-type: Configure</code> packages.  v1
+reads <code>configureFlags</code> directly (which retains the
+<code>--&lt;prog&gt;-option=...</code> form) and ignores this option.</p>
+<p><strong>Type</strong>: attribute set of list of string</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="packagesnamecomponentslibrarysetupbuildflags"><a class="header" href="#packagesnamecomponentslibrarysetupbuildflags"><code>packages.&lt;name&gt;.components.library.setupBuildFlags</code></a></h2>
+<p>Extra arguments for <code>Setup build</code>.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarysetuphaddockflags"><a class="header" href="#packagesnamecomponentslibrarysetuphaddockflags"><code>packages.&lt;name&gt;.components.library.setupHaddockFlags</code></a></h2>
+<p>Extra arguments for <code>Setup haddock</code>, when building the component’s
+documentation.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarysetupinstallflags"><a class="header" href="#packagesnamecomponentslibrarysetupinstallflags"><code>packages.&lt;name&gt;.components.library.setupInstallFlags</code></a></h2>
+<p>Extra arguments for <code>Setup install</code>.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibraryshellhook"><a class="header" href="#packagesnamecomponentslibraryshellhook"><code>packages.&lt;name&gt;.components.library.shellHook</code></a></h2>
+<p>Hook to run when entering a shell</p>
+<p><strong>Type</strong>: unspecified value</p>
+<p><strong>Default</strong>: <code>""</code></p>
+<h2 id="packagesnamecomponentslibrarytestflags"><a class="header" href="#packagesnamecomponentslibrarytestflags"><code>packages.&lt;name&gt;.components.library.testFlags</code></a></h2>
+<p>Extra command-line arguments passed to the test executable when its
+check (<code>hsPkgs.&lt;pkg&gt;.checks.&lt;name&gt;</code>) runs it.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecomponentslibrarytestwrapper"><a class="header" href="#packagesnamecomponentslibrarytestwrapper"><code>packages.&lt;name&gt;.components.library.testWrapper</code></a></h2>
+<p>A command (as a list of words) that a test’s check runs the test executable with, taking the test command and its arguments as its own arguments.  Used to run cross-compiled tests under an emulator.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-nix">[
+  "echo"
+]
+</code></pre>
+<h2 id="packagesnamecomponentslibraryusestemplatehaskell"><a class="header" href="#packagesnamecomponentslibraryusestemplatehaskell"><code>packages.&lt;name&gt;.components.library.usesTemplateHaskell</code></a></h2>
+<p>Declare that building this component runs Template Haskell splices.
+When cross compiling (builder v2) for a dynamically linked musl
+host, such a component is built with <code>-fexternal-interpreter</code>: the
+in-process interpreter cannot load musl shared objects into the
+glibc compiler.  Nothing can tell ahead of time whether a component
+will evaluate a splice, so this has to be said by whoever knows –
+e.g. in a project’s <code>modules</code>:
+<code>packages.th-orphans.components.library.usesTemplateHaskell = true;</code></p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentslibrarywritehiefiles"><a class="header" href="#packagesnamecomponentslibrarywritehiefiles"><code>packages.&lt;name&gt;.components.library.writeHieFiles</code></a></h2>
+<p>Write component <code>.hie</code> files in the store in a <code>hie</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamecomponentssetup"><a class="header" href="#packagesnamecomponentssetup"><code>packages.&lt;name&gt;.components.setup</code></a></h2>
+<p>The package’s <code>Setup</code> (for <code>build-type: Custom</code> packages, or the
+default one), used to build it with <code>builderVersion = 1</code>.</p>
+<p><strong>Type</strong>: null or (submodule)</p>
+<p><strong>Default</strong>:</p>
+<pre><code class="language-nix">{
+  asmSources = [ ];
+  cSources = [ ];
+  cmmSources = [ ];
+  cxxSources = [ ];
+  depends = [ ];
+  doExactConfig = false;
+  extraSrcFiles = [
+    "Setup.hs"
+    "Setup.lhs"
+  ];
+  frameworks = [ ];
+  hsSourceDirs = [
+    "setup-src"
+  ];
+  includeDirs = [ ];
+  jsSources = [ ];
+  libs = [ ];
+  platforms = null;
+}
+</code></pre>
+<h2 id="packagesnamecomponentssublibs"><a class="header" href="#packagesnamecomponentssublibs"><code>packages.&lt;name&gt;.components.sublibs</code></a></h2>
+<p>The package’s sub-libraries, by name.</p>
+<p><strong>Type</strong>: attribute set of (submodule)</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="packagesnamecomponentstests"><a class="header" href="#packagesnamecomponentstests"><code>packages.&lt;name&gt;.components.tests</code></a></h2>
+<p>The package’s test suites, by name.</p>
+<p><strong>Type</strong>: attribute set of (submodule)</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="packagesnameconfigureallcomponents"><a class="header" href="#packagesnameconfigureallcomponents"><code>packages.&lt;name&gt;.configureAllComponents</code></a></h2>
+<p>If set all the components in the package are configured (useful for cabal-doctest).</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnameconfigureflags"><a class="header" href="#packagesnameconfigureflags"><code>packages.&lt;name&gt;.configureFlags</code></a></h2>
+<p>Extra arguments for <code>Setup configure</code>.  Not used by <code>builderVersion = 2</code>.  Use <code>configure-options:</code> (or the
+matching <code>cabal.project</code> field) in <code>cabalProjectLocal</code> instead.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnameconfigureoptions"><a class="header" href="#packagesnameconfigureoptions"><code>packages.&lt;name&gt;.configureOptions</code></a></h2>
+<p>Arguments that correspond to cabal.project’s
+<code>configure-options:</code> stanza.  Populated automatically from
+<code>--configure-option=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>) and can also
+be set directly via <code>modules</code>.</p>
+<p>Unlike <code>configureFlags</code> (which flows through Setup.hs configure
+in the v1 builder), <code>configureOptions</code> round-trips through
+cabal.project for v2-style builds: v2 emits a per-package
+<code>configure-options:</code> block so cabal records the value in
+the UnitId hash and downstream consumers compute matching
+UnitIds.  For <code>build-type: Simple</code> packages cabal wraps each
+entry as <code>--configure-option=X</code> and Setup.hs silently drops
+it; for <code>build-type: Configure</code> packages cabal forwards it
+to the ./configure script.  v1 ignores this option entirely.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamecontentaddressed"><a class="header" href="#packagesnamecontentaddressed"><code>packages.&lt;name&gt;.contentAddressed</code></a></h2>
+<p>Build content addressed derivation, requires Nix to have experimental feature
+<code>ca-derivations</code> enabled.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamedocheck"><a class="header" href="#packagesnamedocheck"><code>packages.&lt;name&gt;.doCheck</code></a></h2>
+<p>Whether this test suite gets a check (<code>hsPkgs.&lt;pkg&gt;.checks.&lt;name&gt;</code>),
+the derivation that runs it.  Tests with <code>doCheck = false</code> are left out
+of <code>checks</code>, <code>collectChecks</code> and the flake <code>checks</code>; the test component
+itself is still built by <code>components.tests.&lt;name&gt;</code>.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamedocoverage"><a class="header" href="#packagesnamedocoverage"><code>packages.&lt;name&gt;.doCoverage</code></a></h2>
+<p>Enable production of test coverage reports.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamedocrosscheck"><a class="header" href="#packagesnamedocrosscheck"><code>packages.&lt;name&gt;.doCrossCheck</code></a></h2>
+<p>Set to true by haskell.nix’s Windows and Linux cross overlays.  It does
+not currently decide which checks exist or whether they run:
+cross-compiled projects get a check for every test with <code>doCheck</code> set,
+and whether it can run depends on <code>testWrapper</code>.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamedoexactconfig"><a class="header" href="#packagesnamedoexactconfig"><code>packages.&lt;name&gt;.doExactConfig</code></a></h2>
+<p>Configure the component with <code>--exact-configuration</code>, so that Cabal
+takes its dependencies from the package database haskell.nix makes for
+it instead of solving them.  Shells made by <code>shellFor</code> do not use it.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamedohaddock"><a class="header" href="#packagesnamedohaddock"><code>packages.&lt;name&gt;.doHaddock</code></a></h2>
+<p>Enable building of the Haddock documentation from the annotated Haskell source code.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamedohoogle"><a class="header" href="#packagesnamedohoogle"><code>packages.&lt;name&gt;.doHoogle</code></a></h2>
+<p>Also build a hoogle index.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamedohyperlinksource"><a class="header" href="#packagesnamedohyperlinksource"><code>packages.&lt;name&gt;.doHyperlinkSource</code></a></h2>
+<p>Link documentation to the source code.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamedoquickjump"><a class="header" href="#packagesnamedoquickjump"><code>packages.&lt;name&gt;.doQuickjump</code></a></h2>
+<p>Generate an index for interactive documentation navigation.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamedontpatchelf"><a class="header" href="#packagesnamedontpatchelf"><code>packages.&lt;name&gt;.dontPatchELF</code></a></h2>
+<p>If set, the patchelf command is not used to remove unnecessary RPATH entries. Only applies to Linux.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamedontstrip"><a class="header" href="#packagesnamedontstrip"><code>packages.&lt;name&gt;.dontStrip</code></a></h2>
+<p>If set, libraries and executables are not stripped.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamedontupdateautotoolsgnuconfigscripts"><a class="header" href="#packagesnamedontupdateautotoolsgnuconfigscripts"><code>packages.&lt;name&gt;.dontUpdateAutotoolsGnuConfigScripts</code></a></h2>
+<p>If set, config.sub and config.guess will not be updated.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnameenabledwarf"><a class="header" href="#packagesnameenabledwarf"><code>packages.&lt;name&gt;.enableDWARF</code></a></h2>
+<p>Compile the component with DWARF debug info (<code>-g</code>).
+Populated automatically from <code>--enable-debug-info</code> entries in
+plan.json’s configure-args (see
+<code>modules/install-plan/configure-args.nix</code>) so a
+<code>cabal.project</code> <code>debug-info:</code> stanza flows through without
+per-component module overrides.  When true, comp-builder
+swaps in the <code>.dwarf</code> GHC variant and passes <code>-g3</code> to ghc.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnameenabledeadcodeelimination"><a class="header" href="#packagesnameenabledeadcodeelimination"><code>packages.&lt;name&gt;.enableDeadCodeElimination</code></a></h2>
+<p>If set, enables split sections for link-time dead-code stripping. Only applies to Linux</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnameenableexecutabledynamic"><a class="header" href="#packagesnameenableexecutabledynamic"><code>packages.&lt;name&gt;.enableExecutableDynamic</code></a></h2>
+<p>If set, links executables against shared libraries.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnameenablelibraryforghci"><a class="header" href="#packagesnameenablelibraryforghci"><code>packages.&lt;name&gt;.enableLibraryForGhci</code></a></h2>
+<p>Build the library’s <code>.o</code> for GHCi (<code>--enable-library-for-ghci</code>).  Has
+no effect for ghcjs, wasm and android.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnameenablelibraryprofiling"><a class="header" href="#packagesnameenablelibraryprofiling"><code>packages.&lt;name&gt;.enableLibraryProfiling</code></a></h2>
+<p>Also build the profiling version of the library
+(<code>--enable-library-profiling</code>).  <code>.profiled</code> on a component turns this
+on.  Not used by <code>builderVersion = 2</code>.  Set <code>profiling: True</code> in <code>cabalProjectLocal</code>
+instead (see docs/dev/profiling.md).</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnameenableprofiling"><a class="header" href="#packagesnameenableprofiling"><code>packages.&lt;name&gt;.enableProfiling</code></a></h2>
+<p>Build the component with profiling (<code>--enable-profiling</code>): profiled
+executables, and profiled libraries for its dependencies.  Not used by <code>builderVersion = 2</code>.  Set
+<code>profiling: True</code> in <code>cabalProjectLocal</code> instead.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnameenableseparatedataoutput"><a class="header" href="#packagesnameenableseparatedataoutput"><code>packages.&lt;name&gt;.enableSeparateDataOutput</code></a></h2>
+<p>Install the component’s data files in a separate <code>data</code> output.  Off
+by default when building on darwin: rewriting the store path of an
+existing <code>data</code> output into a signed binary invalidates its signature
+(#2018).  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnameenableshared"><a class="header" href="#packagesnameenableshared"><code>packages.&lt;name&gt;.enableShared</code></a></h2>
+<p>If set, enables building shared libraries.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnameenablestatic"><a class="header" href="#packagesnameenablestatic"><code>packages.&lt;name&gt;.enableStatic</code></a></h2>
+<p>If set, enables building static libraries and executables.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnameextraincludedirs"><a class="header" href="#packagesnameextraincludedirs"><code>packages.&lt;name&gt;.extraIncludeDirs</code></a></h2>
+<p>Per-package <code>extra-include-dirs:</code> paths.  Populated automatically
+from <code>--extra-include-dirs=X</code> entries in plan.json’s
+configure-args.  See <code>extraLibDirs</code> for the rationale.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnameextralibdirs"><a class="header" href="#packagesnameextralibdirs"><code>packages.&lt;name&gt;.extraLibDirs</code></a></h2>
+<p>Per-package <code>extra-lib-dirs:</code> paths.  Populated automatically
+from <code>--extra-lib-dirs=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>); v2 round-trips
+these back through the slice’s cabal.project so the unit-id
+cabal computes for the slice includes the same
+<code>pkgHashExtraLibDirs</code> inputs as plan-nix.  v1 reads
+<code>configureFlags</code> directly and ignores this option.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnameflags"><a class="header" href="#packagesnameflags"><code>packages.&lt;name&gt;.flags</code></a></h2>
+<p>The package’s Cabal flags, by name.  The plan’s flag choices are set
+as defaults, so a module can override one.</p>
+<p><strong>Type</strong>: attribute set of boolean</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="packagesnamegenerateoptparseapplicativecompletions"><a class="header" href="#packagesnamegenerateoptparseapplicativecompletions"><code>packages.&lt;name&gt;.generateOptparseApplicativeCompletions</code></a></h2>
+<p>Install bash, zsh and fish completion scripts for an executable
+built with <code>optparse-applicative</code>, by running it with
+<code>--bash-completion-script</code>, <code>--zsh-completion-script</code> and
+<code>--fish-completion-script</code>, and installing them with nixpkgs’
+<code>installShellCompletion</code> (in <code>share/bash-completion/completions</code>,
+<code>share/zsh/site-functions</code> and <code>share/fish/vendor_completions.d</code>).</p>
+<p>Only applies to <code>exes</code> components.  Set it on one exe
+(<code>packages.foo.components.exes.foo.generateOptparseApplicativeCompletions = true;</code>)
+or on a package to cover all of its exes (each must then use
+optparse-applicative, or the build fails).  Do not set it for
+the whole project: that covers every exe in the plan, build tools
+such as <code>alex</code> and <code>happy</code> included.</p>
+<p>The scripts are generated in a separate derivation that links to
+the exe, so turning this on does not rebuild it.  The exe has to
+run on the build machine: a cross compiled exe is run through the
+component’s <code>testWrapper</code> (an emulator), and when there is none
+(or the host is Windows, JavaScript or WebAssembly) the exe is
+left as it is, without completions (as nixpkgs’
+<code>generateOptparseApplicativeCompletions</code> does when cross
+compiling).
+<code>haskellLib.addOptparseApplicativeCompletions</code> adds them to any
+exe component derivation directly.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnameghcoptions"><a class="header" href="#packagesnameghcoptions"><code>packages.&lt;name&gt;.ghcOptions</code></a></h2>
+<p>Extra GHC options for the component, passed to <code>Setup configure</code> as
+<code>--ghc-option</code>s.  With <code>builderVersion = 2</code> they go in the slice’s
+<code>cabal.project</code> as <code>ghc-options:</code> (so they are part of the unit id), and
+must match what the plan was made with; prefer a <code>ghc-options:</code> stanza in
+<code>cabalProjectLocal</code> there.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamehardeningdisable"><a class="header" href="#packagesnamehardeningdisable"><code>packages.&lt;name&gt;.hardeningDisable</code></a></h2>
+<p>nixpkgs hardening flags to turn off for the component’s derivation
+(<code>hardeningDisable</code>), for example <code>[ "fortify" ]</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamekeepconfigfiles"><a class="header" href="#packagesnamekeepconfigfiles"><code>packages.&lt;name&gt;.keepConfigFiles</code></a></h2>
+<p>Keep component configFiles in the store in a <code>configFiles</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamekeepghc"><a class="header" href="#packagesnamekeepghc"><code>packages.&lt;name&gt;.keepGhc</code></a></h2>
+<p>Keep component wrapped ghc in the store in a <code>ghc</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamekeepsource"><a class="header" href="#packagesnamekeepsource"><code>packages.&lt;name&gt;.keepSource</code></a></h2>
+<p>Keep component source in the store in a <code>source</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamename"><a class="header" href="#packagesnamename"><code>packages.&lt;name&gt;.name</code></a></h2>
+<p><code>&lt;name&gt;-&lt;version&gt;</code>, used in derivation names.</p>
+<p><strong>Type</strong>: string</p>
+<p><strong>Default</strong>: <code>"\${config.package.identifier.name}-\${config.package.identifier.version}"</code></p>
+<h2 id="packagesnamepackage-description-override"><a class="header" href="#packagesnamepackage-description-override"><code>packages.&lt;name&gt;.package-description-override</code></a></h2>
+<p>Cabal file to use instead of the one shipped inside the package source distribution.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepackageauthor"><a class="header" href="#packagesnamepackageauthor"><code>packages.&lt;name&gt;.package.author</code></a></h2>
+<p>The package’s <code>author</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackageautoreconf"><a class="header" href="#packagesnamepackageautoreconf"><code>packages.&lt;name&gt;.package.autoreconf</code></a></h2>
+<p>Run <code>autoreconf -fi</code> in the package directory (after patching)
+before configuring it, to make the <code>configure</code> script a
+<code>build-type: Configure</code> package needs.  Hackage sdists ship
+<code>configure</code>, but a package from a git repository or a local
+directory often has only <code>configure.ac</code>.</p>
+<p>For local packages and <code>source-repository-package</code>s with
+<code>build-type: Configure</code> it defaults to whether the source has a
+<code>configure.ac</code> (or <code>configure.in</code>) and no <code>configure</code>.  That is
+only worked out for sources that are already on disk at evaluation
+time (local directories, store paths, <code>inputMap</code> entries, and
+<code>source-repository-package</code>s without a <code>--sha256</code>); for a source
+that is a derivation’s output (such as a <code>source-repository-package</code>
+with a <code>--sha256</code>, fetched with <code>fetchgit</code>) set it to <code>true</code> by
+hand.  Set it to <code>false</code> to turn it off.  It is <code>false</code> for every
+other package.</p>
+<p>With <code>builderVersion = 2</code> it does not help a
+<code>source-repository-package</code>: cabal builds that from an sdist of the
+repository, which leaves out a <code>configure</code> the <code>.cabal</code> file does
+not list (as <code>cabal-install</code> does).</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code> for a local <code>build-type: Configure</code> package whose source has
+a <code>configure.ac</code> (or <code>configure.in</code>) but no <code>configure</code></p>
+<h2 id="packagesnamepackagebuildtype"><a class="header" href="#packagesnamepackagebuildtype"><code>packages.&lt;name&gt;.package.buildType</code></a></h2>
+<p>The package’s <code>build-type</code> (<code>Simple</code>, <code>Configure</code>, <code>Make</code> or
+<code>Custom</code>).  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackagebuildable"><a class="header" href="#packagesnamepackagebuildable"><code>packages.&lt;name&gt;.package.buildable</code></a></h2>
+<p>Set to <code>false</code> in a module to leave the whole package out (none of
+its components are built or included in shells).</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="packagesnamepackagecleanhpack"><a class="header" href="#packagesnamepackagecleanhpack"><code>packages.&lt;name&gt;.package.cleanHpack</code></a></h2>
+<p>For a package whose <code>.cabal</code> file is generated by hpack, filter each
+component’s source to the files it uses anyway (keeping files the
+<code>package.yaml</code> includes from parent directories).  Without it the
+whole package source is used.  Only applies with <code>builderVersion = 1</code>.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamepackagecopyright"><a class="header" href="#packagesnamepackagecopyright"><code>packages.&lt;name&gt;.package.copyright</code></a></h2>
+<p>The package’s <code>copyright</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackagedatadir"><a class="header" href="#packagesnamepackagedatadir"><code>packages.&lt;name&gt;.package.dataDir</code></a></h2>
+<p>The package’s <code>data-dir</code>.  Used to work out the component’s source
+files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: string</p>
+<p><strong>Default</strong>: <code>""</code></p>
+<h2 id="packagesnamepackagedatafiles"><a class="header" href="#packagesnamepackagedatafiles"><code>packages.&lt;name&gt;.package.dataFiles</code></a></h2>
+<p>The package’s <code>data-files</code>.  Used to work out the component’s source
+files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamepackagedescription"><a class="header" href="#packagesnamepackagedescription"><code>packages.&lt;name&gt;.package.description</code></a></h2>
+<p>The package’s <code>description</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackagedetaillevel"><a class="header" href="#packagesnamepackagedetaillevel"><code>packages.&lt;name&gt;.package.detailLevel</code></a></h2>
+<p>How much of the <code>.cabal</code> file the generated expression describes:
+<code>"FullDetails"</code> (with source files and directories) lets haskell.nix
+filter each component’s source down to the files it uses (with
+<code>builderVersion = 1</code>); <code>"MinimalDetails"</code> does not.</p>
+<p><strong>Type</strong>: string</p>
+<p><strong>Default</strong>: <code>"MinimalDetails"</code></p>
+<h2 id="packagesnamepackageextradocfiles"><a class="header" href="#packagesnamepackageextradocfiles"><code>packages.&lt;name&gt;.package.extraDocFiles</code></a></h2>
+<p>The package’s <code>extra-doc-files</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamepackageextrasrcfiles"><a class="header" href="#packagesnamepackageextrasrcfiles"><code>packages.&lt;name&gt;.package.extraSrcFiles</code></a></h2>
+<p>The package’s <code>extra-source-files</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamepackageextratmpfiles"><a class="header" href="#packagesnamepackageextratmpfiles"><code>packages.&lt;name&gt;.package.extraTmpFiles</code></a></h2>
+<p>The package’s <code>extra-tmp-files</code>.</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamepackagehomepage"><a class="header" href="#packagesnamepackagehomepage"><code>packages.&lt;name&gt;.package.homepage</code></a></h2>
+<p>The package’s <code>homepage</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackageidentifierid"><a class="header" href="#packagesnamepackageidentifierid"><code>packages.&lt;name&gt;.package.identifier.id</code></a></h2>
+<p><code>&lt;name&gt;-&lt;version&gt;</code>.</p>
+<p><strong>Type</strong>: string</p>
+<p><strong>Default</strong>: <code>"\${config.package.identifier.name}-\${config.package.identifier.version}"</code></p>
+<h2 id="packagesnamepackageidentifiername"><a class="header" href="#packagesnamepackageidentifiername"><code>packages.&lt;name&gt;.package.identifier.name</code></a></h2>
+<p>The package name.</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackageidentifierunit-id"><a class="header" href="#packagesnamepackageidentifierunit-id"><code>packages.&lt;name&gt;.package.identifier.unit-id</code></a></h2>
+<p>The unit id <code>cabal-install</code> gave the package in <code>plan.json</code> (its
+<code>id</code>), or <code>null</code> when the package does not come from a plan entry.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepackageidentifierversion"><a class="header" href="#packagesnamepackageidentifierversion"><code>packages.&lt;name&gt;.package.identifier.version</code></a></h2>
+<p>The package version.</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackageislocal"><a class="header" href="#packagesnamepackageislocal"><code>packages.&lt;name&gt;.package.isLocal</code></a></h2>
+<p>Set for local packages: the project’s own and those from
+<code>source-repository-package</code>s (or git and local <code>extra-deps</code> with
+stack).  <code>shellFor</code> provides their dependencies rather than the
+packages, and <code>localPackages</code> options apply to them.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamepackageisproject"><a class="header" href="#packagesnamepackageisproject"><code>packages.&lt;name&gt;.package.isProject</code></a></h2>
+<p>Set for the project’s own packages (not those from
+<code>source-repository-package</code>s).  <code>projectPackages</code> options apply to
+them, and they are what the flake outputs are made for.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamepackagelicense"><a class="header" href="#packagesnamepackagelicense"><code>packages.&lt;name&gt;.package.license</code></a></h2>
+<p>The package’s <code>license</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackagelicensefiles"><a class="header" href="#packagesnamepackagelicensefiles"><code>packages.&lt;name&gt;.package.licenseFiles</code></a></h2>
+<p>The package’s <code>license-files</code>.  Used to work out the component’s
+source files (with <code>builderVersion = 1</code>).</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamepackagemaintainer"><a class="header" href="#packagesnamepackagemaintainer"><code>packages.&lt;name&gt;.package.maintainer</code></a></h2>
+<p>The package’s <code>maintainer</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackagesetup-depends"><a class="header" href="#packagesnamepackagesetup-depends"><code>packages.&lt;name&gt;.package.setup-depends</code></a></h2>
+<p>The dependencies of the package’s <code>custom-setup</code> stanza, used to
+build its <code>Setup</code>.</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamepackagespecversion"><a class="header" href="#packagesnamepackagespecversion"><code>packages.&lt;name&gt;.package.specVersion</code></a></h2>
+<p>The package’s <code>cabal-version</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepackagesynopsis"><a class="header" href="#packagesnamepackagesynopsis"><code>packages.&lt;name&gt;.package.synopsis</code></a></h2>
+<p>The package’s <code>synopsis</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<p><strong>Default</strong>: <code>""</code></p>
+<h2 id="packagesnamepackageurl"><a class="header" href="#packagesnamepackageurl"><code>packages.&lt;name&gt;.package.url</code></a></h2>
+<p>The package’s <code>package-url</code>.  From the <code>.cabal</code> file (set by the generated package expression).</p>
+<p><strong>Type</strong>: string</p>
+<h2 id="packagesnamepatches"><a class="header" href="#packagesnamepatches"><code>packages.&lt;name&gt;.patches</code></a></h2>
+<p>Patches applied to the package source.  An entry may be a function of
+<code>{ version, ... }</code> returning a patch or <code>null</code>, to apply it only to
+some versions.  With <code>builderVersion = 2</code>, prefer listing the patched
+source under <code>packages:</code> in <code>cabalProjectLocal</code>: patches here make
+the package’s source, and so its unit id, differ from the plan’s.</p>
+<p><strong>Type</strong>: list of (unspecified value or absolute path)</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnameplanned"><a class="header" href="#packagesnameplanned"><code>packages.&lt;name&gt;.planned</code></a></h2>
+<p>Set to true by <code>plan-to-nix</code> for any component that was included in the <code>plan.json</code> file.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamepostbuild"><a class="header" href="#packagesnamepostbuild"><code>packages.&lt;name&gt;.postBuild</code></a></h2>
+<p>Shell code for the <code>postBuild</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepostcheck"><a class="header" href="#packagesnamepostcheck"><code>packages.&lt;name&gt;.postCheck</code></a></h2>
+<p>Shell code run by a test’s check after the test executable has succeeded.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepostconfigure"><a class="header" href="#packagesnamepostconfigure"><code>packages.&lt;name&gt;.postConfigure</code></a></h2>
+<p>Shell code for the <code>postConfigure</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnameposthaddock"><a class="header" href="#packagesnameposthaddock"><code>packages.&lt;name&gt;.postHaddock</code></a></h2>
+<p>Shell code for the <code>postHaddock</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).  It runs in the derivation that
+builds the component’s documentation.
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepostinstall"><a class="header" href="#packagesnamepostinstall"><code>packages.&lt;name&gt;.postInstall</code></a></h2>
+<p>Shell code for the <code>postInstall</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepostpatch"><a class="header" href="#packagesnamepostpatch"><code>packages.&lt;name&gt;.postPatch</code></a></h2>
+<p>Shell code for the <code>postPatch</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+With <code>builderVersion = 2</code> it runs around the package’s <code>patches</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepostunpack"><a class="header" href="#packagesnamepostunpack"><code>packages.&lt;name&gt;.postUnpack</code></a></h2>
+<p>Shell code for the <code>postUnpack</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnameprebuild"><a class="header" href="#packagesnameprebuild"><code>packages.&lt;name&gt;.preBuild</code></a></h2>
+<p>Shell code for the <code>preBuild</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnameprecheck"><a class="header" href="#packagesnameprecheck"><code>packages.&lt;name&gt;.preCheck</code></a></h2>
+<p>Shell code run by a test’s check before the test executable.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepreconfigure"><a class="header" href="#packagesnamepreconfigure"><code>packages.&lt;name&gt;.preConfigure</code></a></h2>
+<p>Shell code for the <code>preConfigure</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnameprehaddock"><a class="header" href="#packagesnameprehaddock"><code>packages.&lt;name&gt;.preHaddock</code></a></h2>
+<p>Shell code for the <code>preHaddock</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).  It runs in the derivation that
+builds the component’s documentation.
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepreinstall"><a class="header" href="#packagesnamepreinstall"><code>packages.&lt;name&gt;.preInstall</code></a></h2>
+<p>Shell code for the <code>preInstall</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnameprepatch"><a class="header" href="#packagesnameprepatch"><code>packages.&lt;name&gt;.prePatch</code></a></h2>
+<p>Shell code for the <code>prePatch</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+With <code>builderVersion = 2</code> it runs around the package’s <code>patches</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamepreunpack"><a class="header" href="#packagesnamepreunpack"><code>packages.&lt;name&gt;.preUnpack</code></a></h2>
+<p>Shell code for the <code>preUnpack</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or strings concatenated with “\n”</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnameprofilingdetail"><a class="header" href="#packagesnameprofilingdetail"><code>packages.&lt;name&gt;.profilingDetail</code></a></h2>
+<p>The <code>--profiling-detail</code> used when profiling is on (for example
+<code>"default"</code>, <code>"all-functions"</code>, <code>"toplevel-functions"</code>).  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>"default"</code></p>
+<h2 id="packagesnameprogramoptions"><a class="header" href="#packagesnameprogramoptions"><code>packages.&lt;name&gt;.programOptions</code></a></h2>
+<p>Per-program option arguments that correspond to cabal.project’s
+<code>&lt;prog&gt;-options:</code> stanzas (e.g. <code>c2hs-options:</code>,
+<code>hsc2hs-options:</code>).  Populated automatically from
+<code>--&lt;prog&gt;-option=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>) and can also
+be set directly via <code>modules</code>.</p>
+<p>v2 emits each (prog, options) pair as a <code>package &lt;pkg&gt;</code> block
+with a <code>&lt;prog&gt;-options:</code> line so cabal-install threads the
+values through to the program’s ProgramDb at build time —
+<code>configure-options:</code> would be silently dropped here because
+it only applies to <code>build-type: Configure</code> packages.  v1
+reads <code>configureFlags</code> directly (which retains the
+<code>--&lt;prog&gt;-option=...</code> form) and ignores this option.</p>
+<p><strong>Type</strong>: attribute set of list of string</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="packagesnamerevision"><a class="header" href="#packagesnamerevision"><code>packages.&lt;name&gt;.revision</code></a></h2>
+<p>The Hackage revision of the package’s <code>.cabal</code> file (<code>0</code> is the one in
+the tarball).</p>
+<p><strong>Type</strong>: null or signed integer</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamerevisionsha256"><a class="header" href="#packagesnamerevisionsha256"><code>packages.&lt;name&gt;.revisionSha256</code></a></h2>
+<p>The hash of the revised <code>.cabal</code> file (from hackage.nix).</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnamesetupbuildflags"><a class="header" href="#packagesnamesetupbuildflags"><code>packages.&lt;name&gt;.setupBuildFlags</code></a></h2>
+<p>Extra arguments for <code>Setup build</code>.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamesetuphaddockflags"><a class="header" href="#packagesnamesetuphaddockflags"><code>packages.&lt;name&gt;.setupHaddockFlags</code></a></h2>
+<p>Extra arguments for <code>Setup haddock</code>, when building the component’s
+documentation.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamesetupinstallflags"><a class="header" href="#packagesnamesetupinstallflags"><code>packages.&lt;name&gt;.setupInstallFlags</code></a></h2>
+<p>Extra arguments for <code>Setup install</code>.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnamesha256"><a class="header" href="#packagesnamesha256"><code>packages.&lt;name&gt;.sha256</code></a></h2>
+<p>The hash of the package’s Hackage tarball, used by the default <code>src</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="packagesnameshellhook"><a class="header" href="#packagesnameshellhook"><code>packages.&lt;name&gt;.shellHook</code></a></h2>
+<p>Hook to run when entering a shell</p>
+<p><strong>Type</strong>: unspecified value</p>
+<p><strong>Default</strong>: <code>""</code></p>
+<h2 id="packagesnamesrc"><a class="header" href="#packagesnamesrc"><code>packages.&lt;name&gt;.src</code></a></h2>
+<p>The package source.  Defaults to the Hackage tarball (when <code>sha256</code> is
+set); local packages have their directory in the project.</p>
+<p><strong>Type</strong>: null or absolute path or package</p>
+<p><strong>Default</strong>:</p>
+<pre><code class="language-nix">''
+  pkgs.fetchurl {
+    url = "mirror://hackage/$'{config.name}.tar.gz";
+    inherit (config) sha256;
+  };
+''
+</code></pre>
+<h2 id="packagesnametestflags"><a class="header" href="#packagesnametestflags"><code>packages.&lt;name&gt;.testFlags</code></a></h2>
+<p>Extra command-line arguments passed to the test executable when its
+check (<code>hsPkgs.&lt;pkg&gt;.checks.&lt;name&gt;</code>) runs it.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="packagesnametestwrapper"><a class="header" href="#packagesnametestwrapper"><code>packages.&lt;name&gt;.testWrapper</code></a></h2>
+<p>A command (as a list of words) that a test’s check runs the test executable with, taking the test command and its arguments as its own arguments.  Used to run cross-compiled tests under an emulator.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-nix">[
+  "echo"
+]
+</code></pre>
+<h2 id="packagesnameusestemplatehaskell"><a class="header" href="#packagesnameusestemplatehaskell"><code>packages.&lt;name&gt;.usesTemplateHaskell</code></a></h2>
+<p>Declare that building this component runs Template Haskell splices.
+When cross compiling (builder v2) for a dynamically linked musl
+host, such a component is built with <code>-fexternal-interpreter</code>: the
+in-process interpreter cannot load musl shared objects into the
+glibc compiler.  Nothing can tell ahead of time whether a component
+will evaluate a splice, so this has to be said by whoever knows –
+e.g. in a project’s <code>modules</code>:
+<code>packages.th-orphans.components.library.usesTemplateHaskell = true;</code></p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="packagesnamewritehiefiles"><a class="header" href="#packagesnamewritehiefiles"><code>packages.&lt;name&gt;.writeHieFiles</code></a></h2>
+<p>Write component <code>.hie</code> files in the store in a <code>hie</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="planned"><a class="header" href="#planned"><code>planned</code></a></h2>
+<p>Set to true by <code>plan-to-nix</code> for any component that was included in the <code>plan.json</code> file.</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="postbuild"><a class="header" href="#postbuild"><code>postBuild</code></a></h2>
+<p>Shell code for the <code>postBuild</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="postcheck"><a class="header" href="#postcheck"><code>postCheck</code></a></h2>
+<p>Shell code run by a test’s check after the test executable has succeeded.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="postconfigure"><a class="header" href="#postconfigure"><code>postConfigure</code></a></h2>
+<p>Shell code for the <code>postConfigure</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="posthaddock"><a class="header" href="#posthaddock"><code>postHaddock</code></a></h2>
+<p>Shell code for the <code>postHaddock</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).  It runs in the derivation that
+builds the component’s documentation.
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="postinstall"><a class="header" href="#postinstall"><code>postInstall</code></a></h2>
+<p>Shell code for the <code>postInstall</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="postpatch"><a class="header" href="#postpatch"><code>postPatch</code></a></h2>
+<p>Shell code for the <code>postPatch</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+With <code>builderVersion = 2</code> it runs around the package’s <code>patches</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="postunpack"><a class="header" href="#postunpack"><code>postUnpack</code></a></h2>
+<p>Shell code for the <code>postUnpack</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="prebuild"><a class="header" href="#prebuild"><code>preBuild</code></a></h2>
+<p>Shell code for the <code>preBuild</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="precheck"><a class="header" href="#precheck"><code>preCheck</code></a></h2>
+<p>Shell code run by a test’s check before the test executable.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="preconfigure"><a class="header" href="#preconfigure"><code>preConfigure</code></a></h2>
+<p>Shell code for the <code>preConfigure</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="prehaddock"><a class="header" href="#prehaddock"><code>preHaddock</code></a></h2>
+<p>Shell code for the <code>preHaddock</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).  It runs in the derivation that
+builds the component’s documentation.
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="preinstall"><a class="header" href="#preinstall"><code>preInstall</code></a></h2>
+<p>Shell code for the <code>preInstall</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="prepatch"><a class="header" href="#prepatch"><code>prePatch</code></a></h2>
+<p>Shell code for the <code>prePatch</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+With <code>builderVersion = 2</code> it runs around the package’s <code>patches</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="preunpack"><a class="header" href="#preunpack"><code>preUnpack</code></a></h2>
+<p>Shell code for the <code>preUnpack</code> hook of the component’s derivation
+(set on a package, it applies to all of its components).
+Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or strings concatenated with “\n”</p>
+<p><strong>Default</strong>: <code>null</code></p>
+<h2 id="prebuilt-depends"><a class="header" href="#prebuilt-depends"><code>prebuilt-depends</code></a></h2>
+<p>pre-built (perhaps proprietary) Haskell packages to make available as dependencies</p>
+<p>See Note [prebuilt dependencies] for more details</p>
+<p><strong>Type</strong>: list of package</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="profilingdetail"><a class="header" href="#profilingdetail"><code>profilingDetail</code></a></h2>
+<p>The <code>--profiling-detail</code> used when profiling is on (for example
+<code>"default"</code>, <code>"all-functions"</code>, <code>"toplevel-functions"</code>).  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: null or string</p>
+<p><strong>Default</strong>: <code>"default"</code></p>
+<h2 id="programoptions"><a class="header" href="#programoptions"><code>programOptions</code></a></h2>
+<p>Per-program option arguments that correspond to cabal.project’s
+<code>&lt;prog&gt;-options:</code> stanzas (e.g. <code>c2hs-options:</code>,
+<code>hsc2hs-options:</code>).  Populated automatically from
+<code>--&lt;prog&gt;-option=X</code> entries in plan.json’s configure-args
+(see <code>modules/install-plan/configure-args.nix</code>) and can also
+be set directly via <code>modules</code>.</p>
+<p>v2 emits each (prog, options) pair as a <code>package &lt;pkg&gt;</code> block
+with a <code>&lt;prog&gt;-options:</code> line so cabal-install threads the
+values through to the program’s ProgramDb at build time —
+<code>configure-options:</code> would be silently dropped here because
+it only applies to <code>build-type: Configure</code> packages.  v1
+reads <code>configureFlags</code> directly (which retains the
+<code>--&lt;prog&gt;-option=...</code> form) and ignores this option.</p>
+<p><strong>Type</strong>: attribute set of list of string</p>
+<p><strong>Default</strong>: <code>{ }</code></p>
+<h2 id="projectpackages"><a class="header" href="#projectpackages"><code>projectPackages</code></a></h2>
+<p>Like <code>localPackages</code>, but only for packages with <code>package.isProject</code>
+set: the project’s own packages, not those from
+<code>source-repository-package</code> stanzas.  For example, to build them with
+<code>-Werror</code> (only in the Nix build, not when using <code>cabal</code> in a shell):
+<code>projectPackages = { ghcOptions = [ "-Werror" ]; };</code>.</p>
+<p><strong>Type</strong>: package options (as for packages.&lt;name&gt;), or a module function returning them</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="reinstallablelibghc"><a class="header" href="#reinstallablelibghc"><code>reinstallableLibGhc</code></a></h2>
+<p>Is lib:ghc reinstallable?</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>true</code></p>
+<h2 id="setup-depends"><a class="header" href="#setup-depends"><code>setup-depends</code></a></h2>
+<p>pkgs to globally provide to Setup.hs builds</p>
+<p><strong>Type</strong>: list of unspecified value</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="setupbuildflags"><a class="header" href="#setupbuildflags"><code>setupBuildFlags</code></a></h2>
+<p>Extra arguments for <code>Setup build</code>.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="setuphaddockflags"><a class="header" href="#setuphaddockflags"><code>setupHaddockFlags</code></a></h2>
+<p>Extra arguments for <code>Setup haddock</code>, when building the component’s
+documentation.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="setupinstallflags"><a class="header" href="#setupinstallflags"><code>setupInstallFlags</code></a></h2>
+<p>Extra arguments for <code>Setup install</code>.  Not used by <code>builderVersion = 2</code>.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="shellhook"><a class="header" href="#shellhook"><code>shellHook</code></a></h2>
+<p>Hook to run when entering a shell</p>
+<p><strong>Type</strong>: unspecified value</p>
+<p><strong>Default</strong>: <code>""</code></p>
+<h2 id="testflags"><a class="header" href="#testflags"><code>testFlags</code></a></h2>
+<p>Extra command-line arguments passed to the test executable when its
+check (<code>hsPkgs.&lt;pkg&gt;.checks.&lt;name&gt;</code>) runs it.
+See docs/tutorials/testing.md.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<h2 id="testwrapper"><a class="header" href="#testwrapper"><code>testWrapper</code></a></h2>
+<p>A command (as a list of words) that a test’s check runs the test executable with, taking the test command and its arguments as its own arguments.  Used to run cross-compiled tests under an emulator.</p>
+<p><strong>Type</strong>: list of string</p>
+<p><strong>Default</strong>: <code>[ ]</code></p>
+<p><strong>Example</strong>:</p>
+<pre><code class="language-nix">[
+  "echo"
+]
+</code></pre>
+<h2 id="usestemplatehaskell"><a class="header" href="#usestemplatehaskell"><code>usesTemplateHaskell</code></a></h2>
+<p>Declare that building this component runs Template Haskell splices.
+When cross compiling (builder v2) for a dynamically linked musl
+host, such a component is built with <code>-fexternal-interpreter</code>: the
+in-process interpreter cannot load musl shared objects into the
+glibc compiler.  Nothing can tell ahead of time whether a component
+will evaluate a splice, so this has to be said by whoever knows –
+e.g. in a project’s <code>modules</code>:
+<code>packages.th-orphans.components.library.usesTemplateHaskell = true;</code></p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+<h2 id="writehiefiles"><a class="header" href="#writehiefiles"><code>writeHieFiles</code></a></h2>
+<p>Write component <code>.hie</code> files in the store in a <code>hie</code> output</p>
+<p><strong>Type</strong>: boolean</p>
+<p><strong>Default</strong>: <code>false</code></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../reference/project-options.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../reference/tools.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../reference/project-options.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../reference/tools.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-862e895d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
